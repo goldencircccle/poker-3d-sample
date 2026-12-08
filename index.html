@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 #splash.out{opacity:0;pointer-events:none}
 #splash .bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;transform-origin:78% 62%;animation:spBg 6s ease-in-out infinite alternate}
 /* 2026-12-08:標誌改用預先畫好的字樣圖(art/logo.webp,描邊均勻、任何手機都一樣;以前文字＋陰影拼描邊會鋸齒、看起來歪) */
-#splash .title{position:absolute;left:5%;top:9%;height:40%;max-width:46%;opacity:0;animation:spPop .7s cubic-bezier(.2,1.6,.4,1) .15s forwards,spFloat 2.4s ease-in-out 1s infinite alternate}
+#splash .title{position:absolute;left:5%;top:9%;height:40%;max-width:46%;object-fit:contain;object-position:left top;opacity:0;animation:spPop .7s cubic-bezier(.2,1.6,.4,1) .15s forwards,spFloat 2.4s ease-in-out 1s infinite alternate}
 #splash .chips{position:absolute;left:6.5%;top:57%;display:flex}
 #splash .chips i{width:26px;height:26px;margin-right:12px;border-radius:50%;box-sizing:border-box;border:5px dashed #FFF4D6;box-shadow:0 0 0 2px #1B2340,0 4px 0 2px rgba(27,35,64,.3);animation:spHop .9s ease-in-out infinite}
 #splash .chips i:nth-child(1){background:#D7263D}
@@ -31,7 +31,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 @keyframes spFloat{from{transform:translateY(0)}to{transform:translateY(-.08em)}}
 @keyframes spHop{0%,60%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(180deg)}}
 @media (orientation:portrait) and (pointer:coarse){#splash{top:50%;left:50%;right:auto;bottom:auto;width:var(--vh,100vh);height:var(--vw,100vw);transform:translate(-50%,-50%) rotate(90deg)}}
-@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .title span{opacity:1}}
+@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .title{opacity:1}}
 /* 選模式(2026-12-08 重做):背景同載入畫面,第一頁三個大按鈕,多桌第二頁選賽事與買入 */
 .lobby{position:absolute;top:0;left:0;right:0;bottom:0;z-index:7;display:none;overflow:hidden;color:#1a1423}
 .lobby.on{display:block}
@@ -51,7 +51,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 .lb-mode small{display:block;font-size:clamp(10px,calc(var(--sh,375px) * .032),11.5px);font-weight:700;color:#6b5a45;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-mode.quick{background:#FFE14D}.lb-mode.mtt{background:#9BE3A8}.lb-mode.resume{background:#FFF6E0}
 .lb-mode:disabled{background:#E9E1CF;color:#8a7d68;box-shadow:0 2px 0 #1B2340;transform:translateY(3px)}
-.lb-notice{position:absolute;left:50%;bottom:calc(34px + var(--sb));transform:translateX(-50%);max-width:70%;padding:4px 12px;border-radius:10px;background:#fff;border:2px solid #b3263a;color:#b3263a;font-size:12px;font-weight:800}
+.lb-notice{position:absolute;left:calc(14px + var(--sl));bottom:calc(30px + var(--sb));max-width:44%;padding:4px 12px;border-radius:10px;background:#fff;border:2px solid #b3263a;color:#b3263a;font-size:12px;font-weight:800}
 .lb-foot{position:absolute;left:calc(14px + var(--sl));bottom:calc(8px + var(--sb));font-size:10.5px;font-weight:700;color:#FFF4D6;text-shadow:0 1px 2px #1B2340}
 .lb-mttp{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;padding:calc(8px + var(--st)) calc(16px + var(--sr)) calc(8px + var(--sb)) calc(16px + var(--sl));background:rgba(255,246,224,.93)}
 .lb-head{display:flex;align-items:center;gap:12px;height:36px}
@@ -169,7 +169,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 #banner{position:absolute;left:50%;top:calc(6px + var(--st));transform:translateX(-50%);max-width:52%;padding:3px 10px;border-radius:9px;background:rgba(26,20,35,.82);color:#fff5dc;font-size:12px;font-weight:700;text-align:center;pointer-events:none;display:none;line-height:1.35}
 #banner.on{display:block}
 /* 決策按鈕:只在輪到你時出現 */
-/* 看手牌時:頭上標籤、底池淡掉(畫面本身由合成模糊) */
+/* 按住看牌:名牌、底池標籤淡掉(會蓋在舉起來的牌上) */
 #labels,#pot{transition:opacity .15s}
 #stage.peeking #labels,#stage.peeking #pot{opacity:.12}
 #decide{position:absolute;right:calc(6px + var(--sr));bottom:calc(6px + var(--sb));display:none;flex-direction:column;align-items:flex-end;gap:6px}
@@ -261,8 +261,8 @@ button b{font-family:Menlo,monospace}
 #lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-QwRSDNv_.js"></script>
-  <link rel="modulepreload" crossorigin href="./splash-C38sVNFS.js">
+  <script type="module" crossorigin src="./index-MSmUbLRj.js"></script>
+  <link rel="modulepreload" crossorigin href="./splash-Clt_g0Kw.js">
 </head>
 <body>
 <script>(function(){var d=document.documentElement;function f(){d.style.setProperty("--vw",innerWidth+"px");d.style.setProperty("--vh",innerHeight+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,300)})})();</script>
