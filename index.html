@@ -18,23 +18,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 #splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;overflow:hidden;background:#7BE6D6;transition:opacity .45s ease}
 #splash.out{opacity:0;pointer-events:none}
 #splash .bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;transform-origin:78% 62%;animation:spBg 6s ease-in-out infinite alternate}
-#splash .title,.lb-logo{font-family:'Arial Rounded MT Bold','Avenir Next Rounded','Avenir Next',system-ui,sans-serif;font-weight:900;line-height:.95;letter-spacing:.03em;text-shadow:.06em 0 0 #1B2340,-.06em 0 0 #1B2340,0 .06em 0 #1B2340,0 -.06em 0 #1B2340,.06em .06em 0 #1B2340,-.06em .06em 0 #1B2340,.06em -.06em 0 #1B2340,-.06em -.06em 0 #1B2340,0 .14em 0 rgba(27,35,64,.35)}
-#splash .title{position:absolute;left:6%;top:14%;font-size:min(17vh,12vw)}
-#splash .title span{display:block;opacity:0;animation:spPop .7s cubic-bezier(.2,1.6,.4,1) .15s forwards,spFloat 2.4s ease-in-out 1s infinite alternate}
-#splash .title .w1,.lb-logo .w1{color:#FF7A1A}
-#splash .title .w2,.lb-logo .w2{color:#FFF4D6;margin-left:.5em}
-#splash .title .w2{animation-delay:.35s,1.2s}
-#splash .chips{position:absolute;left:6.5%;top:62%;display:flex}
+/* 2026-12-08:標誌改用預先畫好的字樣圖(art/logo.webp,描邊均勻、任何手機都一樣;以前文字＋陰影拼描邊會鋸齒、看起來歪) */
+#splash .title{position:absolute;left:5%;top:9%;height:40%;max-width:46%;opacity:0;animation:spPop .7s cubic-bezier(.2,1.6,.4,1) .15s forwards,spFloat 2.4s ease-in-out 1s infinite alternate}
+#splash .chips{position:absolute;left:6.5%;top:57%;display:flex}
 #splash .chips i{width:26px;height:26px;margin-right:12px;border-radius:50%;box-sizing:border-box;border:5px dashed #FFF4D6;box-shadow:0 0 0 2px #1B2340,0 4px 0 2px rgba(27,35,64,.3);animation:spHop .9s ease-in-out infinite}
 #splash .chips i:nth-child(1){background:#D7263D}
 #splash .chips i:nth-child(2){background:#2E6FD8;animation-delay:.15s}
 #splash .chips i:nth-child(3){background:#FF7A1A;animation-delay:.3s}
-#splash .load{position:absolute;left:6.5%;top:calc(62% + 40px);font-size:15px;font-weight:900;letter-spacing:.12em;color:#FFF4D6;text-shadow:2px 0 0 #1B2340,-2px 0 0 #1B2340,0 2px 0 #1B2340,0 -2px 0 #1B2340;max-width:80%}
+#splash .load{position:absolute;left:6.5%;top:calc(57% + 40px);font-size:15px;font-weight:900;letter-spacing:.12em;color:#FFF4D6;text-shadow:2px 0 0 #1B2340,-2px 0 0 #1B2340,0 2px 0 #1B2340,0 -2px 0 #1B2340;max-width:80%}
 @keyframes spBg{from{transform:scale(1)}to{transform:scale(1.08)}}
 @keyframes spPop{0%{opacity:0;transform:translateY(-.5em) scale(.6)}60%{opacity:1;transform:translateY(.06em) scale(1.06)}100%{opacity:1;transform:none}}
 @keyframes spFloat{from{transform:translateY(0)}to{transform:translateY(-.08em)}}
 @keyframes spHop{0%,60%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(180deg)}}
-@media (orientation:portrait) and (pointer:coarse){#splash{top:50%;left:50%;right:auto;bottom:auto;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}#splash .title{font-size:min(17vw,12vh)}}
+@media (orientation:portrait) and (pointer:coarse){#splash{top:50%;left:50%;right:auto;bottom:auto;width:var(--vh,100vh);height:var(--vw,100vw);transform:translate(-50%,-50%) rotate(90deg)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .title span{opacity:1}}
 /* 選模式(2026-12-08 重做):背景同載入畫面,第一頁三個大按鈕,多桌第二頁選賽事與買入 */
 .lobby{position:absolute;top:0;left:0;right:0;bottom:0;z-index:7;display:none;overflow:hidden;color:#1a1423}
@@ -42,19 +38,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 .lb-bg{position:absolute;top:0;right:0;bottom:0;left:0;background:#7BE6D6 url(./art/splash.webp) 72% 50%/cover no-repeat}
 .lb-shade{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(27,35,64,.0) 0%,rgba(27,35,64,.0) 38%,rgba(27,35,64,.55) 100%)}
 .lb-home{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:space-between;padding:0 calc(28px + var(--sr)) 0 calc(28px + var(--sl));gap:20px}
-.lb-logo{font-size:min(92px,22vh);align-self:center}
-.lb-logo span{display:block}
-.lb-logo .sub{font-size:.2em;letter-spacing:.3em;color:#FFF4D6;margin:.5em 0 0 .3em;text-shadow:2px 0 0 #1B2340,-2px 0 0 #1B2340,0 2px 0 #1B2340,0 -2px 0 #1B2340}
+/* 封面:標誌、按鈕都照舞台實際高度(--sh)縮放,小手機也不會互相重疊 */
+.lb-logo{display:flex;flex-direction:column;align-items:center;width:min(44%,440px);align-self:center}
+.lb-logo .wm{display:block;width:100%;max-height:calc(var(--sh,375px) * .44);object-fit:contain}
+.lb-logo .sub{font-size:clamp(12px,calc(var(--sh,375px) * .045),19px);font-weight:900;letter-spacing:.3em;color:#FFF4D6;margin-top:.5em;text-shadow:2px 0 0 #1B2340,-2px 0 0 #1B2340,0 2px 0 #1B2340,0 -2px 0 #1B2340}
 .lb-modes{display:flex;flex-direction:column;gap:12px;width:min(360px,46%)}
-.lb-mode{display:flex;align-items:center;gap:12px;height:70px;padding:0 16px;text-align:left;border-radius:18px;border:3px solid #1B2340;box-shadow:0 5px 0 #1B2340;background:#FFF6E0}
+.lb-mode{display:flex;align-items:center;gap:12px;height:clamp(50px,calc(var(--sh,375px) * .19),70px);padding:0 16px;text-align:left;border-radius:18px;border:3px solid #1B2340;box-shadow:0 5px 0 #1B2340;background:#FFF6E0}
 .lb-mode i{width:40px;height:40px;flex:none;display:block}
 .lb-mode i svg{width:100%;height:100%;display:block}
-.lb-mode b{display:block;font-size:19px;letter-spacing:.04em}
-.lb-mode small{display:block;font-size:11.5px;font-weight:700;color:#6b5a45;margin-top:2px}
+.lb-mode span{min-width:0}
+.lb-mode b{display:block;font-size:clamp(15px,calc(var(--sh,375px) * .052),19px);letter-spacing:.04em;white-space:nowrap}
+.lb-mode small{display:block;font-size:clamp(10px,calc(var(--sh,375px) * .032),11.5px);font-weight:700;color:#6b5a45;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-mode.quick{background:#FFE14D}.lb-mode.mtt{background:#9BE3A8}.lb-mode.resume{background:#FFF6E0}
-.lb-mode:disabled{opacity:.55;box-shadow:0 2px 0 #1B2340;transform:translateY(3px)}
+.lb-mode:disabled{background:#E9E1CF;color:#8a7d68;box-shadow:0 2px 0 #1B2340;transform:translateY(3px)}
 .lb-notice{position:absolute;left:50%;bottom:calc(34px + var(--sb));transform:translateX(-50%);max-width:70%;padding:4px 12px;border-radius:10px;background:#fff;border:2px solid #b3263a;color:#b3263a;font-size:12px;font-weight:800}
-.lb-foot{position:absolute;right:calc(14px + var(--sr));bottom:calc(8px + var(--sb));font-size:10.5px;font-weight:700;color:#FFF4D6;text-shadow:0 1px 2px #1B2340}
+.lb-foot{position:absolute;left:calc(14px + var(--sl));bottom:calc(8px + var(--sb));font-size:10.5px;font-weight:700;color:#FFF4D6;text-shadow:0 1px 2px #1B2340}
 .lb-mttp{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;padding:calc(8px + var(--st)) calc(16px + var(--sr)) calc(8px + var(--sb)) calc(16px + var(--sl));background:rgba(255,246,224,.93)}
 .lb-head{display:flex;align-items:center;gap:12px;height:36px}
 .lb-head b{font-size:20px;letter-spacing:.06em}
@@ -70,7 +68,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 .lb-card.tier .price{font-size:22px;font-family:Menlo,'SF Mono',monospace}
 .lb-card.tier .tname{font-size:12px;font-weight:900}
 .lb-card.tier .crowd{font-size:11px;font-weight:800;color:#6b5a45}
-.lb-card.tier .bar{display:flex;width:100%;height:9px;border-radius:5px;overflow:hidden;border:1.5px solid #1B2340;margin:3px 0 2px}
+.lb-card.tier .bars{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:4px;row-gap:2px;width:100%;margin:3px 0 2px}
+.lb-card.tier .bars em{font-style:normal;font-size:9px;font-weight:800;color:#6b5a45;text-align:right}
+.lb-card.tier .bar{display:flex;width:100%;height:8px;border-radius:5px;overflow:hidden;border:1.5px solid #1B2340}
 .lb-card.tier .bar i{display:block;height:100%}
 .lb-card.tier .pool{font-size:10.5px;font-weight:800;color:#1B2340}
 .lb-bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px}
@@ -169,6 +169,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 #banner{position:absolute;left:50%;top:calc(6px + var(--st));transform:translateX(-50%);max-width:52%;padding:3px 10px;border-radius:9px;background:rgba(26,20,35,.82);color:#fff5dc;font-size:12px;font-weight:700;text-align:center;pointer-events:none;display:none;line-height:1.35}
 #banner.on{display:block}
 /* 決策按鈕:只在輪到你時出現 */
+/* 看手牌時:頭上標籤、底池淡掉(畫面本身由合成模糊) */
+#labels,#pot{transition:opacity .15s}
+#stage.peeking #labels,#stage.peeking #pot{opacity:.12}
 #decide{position:absolute;right:calc(6px + var(--sr));bottom:calc(6px + var(--sb));display:none;flex-direction:column;align-items:flex-end;gap:6px}
 #decide.on{display:flex}
 #decide .row{display:flex;gap:6px}
@@ -258,11 +261,12 @@ button b{font-family:Menlo,monospace}
 #lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-BOHtwE2X.js"></script>
-  <link rel="modulepreload" crossorigin href="./splash-DLtNZUs9.js">
+  <script type="module" crossorigin src="./index-QwRSDNv_.js"></script>
+  <link rel="modulepreload" crossorigin href="./splash-C38sVNFS.js">
 </head>
 <body>
-<div id="splash"><img class="bg" src="./art/splash.webp" alt=""><div class="title"><span class="w1">POKER</span><span class="w2">FACE</span></div><div class="chips"><i></i><i></i><i></i></div><div class="load">載入中…</div></div>
+<script>(function(){var d=document.documentElement;function f(){d.style.setProperty("--vw",innerWidth+"px");d.style.setProperty("--vh",innerHeight+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,300)})})();</script>
+<div id="splash"><img class="bg" src="./art/splash.webp" alt=""><img class="title" src="./art/logo.webp" alt="POKER FACE"><div class="chips"><i></i><i></i><i></i></div><div class="load">載入中…</div></div>
 <div id="safe"></div>
 <div id="stage">
   <canvas id="c"></canvas>
