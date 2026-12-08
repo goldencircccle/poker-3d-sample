@@ -11,11 +11,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 #c{position:absolute;display:block}
 .num,#board .time,#boardFull .clockbig,#boardFull b{font-family:Menlo,'SF Mono',Consolas,monospace;font-weight:700}
 /* 計分板(照現場時鐘的排法):黑底、藍框、白字、黃色大時間 */
-#board{position:absolute;left:6px;top:6px;padding:4px 8px 5px;background:rgba(11,10,20,.88);border:2px solid #1f6fa8;border-radius:6px;color:#e8e2f5;font-size:10px;line-height:1.35;cursor:pointer;box-shadow:0 2px 0 #0e2c52}
+#board{position:absolute;left:6px;top:6px;padding:4px 8px 5px;background:rgba(11,10,20,.88);border:2px solid #1f6fa8;border-radius:6px;color:#e8e2f5;font-size:12px;line-height:1.35;cursor:pointer;box-shadow:0 2px 0 #0e2c52}
 #board .r1{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
 #board .lv,#board .brk{color:#7cc0ea}
 #board .lv b,#board .brk b{color:#fff;font-family:Menlo,monospace}
-#board .time{color:#ffe066;font-size:20px;line-height:1.05}
+#board .time{color:#ffe066;font-size:26px;line-height:1.05}
 #board .r2{color:#7cc0ea;white-space:nowrap}
 #board .r2 b{color:#fff;font-weight:700}
 #boardFull{display:none;position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(6,6,14,.96);color:#fff;z-index:8;padding:10px 14px;box-sizing:border-box;cursor:pointer}
@@ -33,13 +33,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 #boardFull .side{width:150px;border-left:2px solid #1f6fa8;padding-left:10px;font-size:16px}
 #boardFull .close{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:11px;color:#7d7396}
 /* 標籤、底池、你的籌碼、提示 */
-.tag{position:absolute;left:0;top:0;padding:1px 7px;border-radius:8px;border:2px solid #1a1423;background:#fff5dc;color:#1a1423;font-size:11px;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+.tag{position:absolute;left:0;top:0;padding:1px 7px;border-radius:8px;border:2px solid #1a1423;background:#fff5dc;color:#1a1423;font-size:13px;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
 .tag.on{opacity:1}
 .tag.think{background:#ffe066}.tag.fold{background:#b4accb}.tag.call{background:#6fd36b}.tag.raise{background:#ffa84a}.tag.win{background:#ff5cb8;color:#fff}
-#pot{position:absolute;left:0;top:0;padding:1px 8px;border-radius:9px;border:2px solid #1a1423;background:rgba(255,245,220,.95);font-size:11px;font-weight:700;color:#1a1423;white-space:nowrap;pointer-events:none}
+#pot{position:absolute;left:0;top:0;padding:1px 8px;border-radius:9px;border:2px solid #1a1423;background:rgba(255,245,220,.95);font-size:13px;font-weight:700;color:#1a1423;white-space:nowrap;pointer-events:none}
 #pot b,#you b{font-family:Menlo,monospace}
-#you{position:absolute;left:6px;bottom:6px;padding:2px 8px;border-radius:8px;border:2px solid #1a1423;background:rgba(255,245,220,.95);font-size:11px;font-weight:700;color:#1a1423;pointer-events:none}
-#toast{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);padding:5px 12px;border-radius:10px;border:2px solid #1a1423;background:#ffe066;color:#1a1423;font-size:13px;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+#you{position:absolute;left:6px;bottom:6px;padding:2px 8px;border-radius:8px;border:2px solid #1a1423;background:rgba(255,245,220,.95);font-size:13px;font-weight:700;color:#1a1423;pointer-events:none}
+#toast{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);padding:5px 12px;border-radius:10px;border:2px solid #1a1423;background:#ffe066;color:#1a1423;font-size:15px;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
 #toast.on{opacity:1}
 /* 決策按鈕:只在輪到你時出現 */
 #decide{position:absolute;right:6px;bottom:6px;display:none;flex-direction:column;align-items:flex-end;gap:6px}
@@ -58,7 +58,7 @@ button b{font-family:Menlo,monospace}
 #loading,#lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9}
 #lost{display:none;background:rgba(22,17,24,.92);text-align:center;padding:20px}
 </style>
-  <script type="module" crossorigin src="./index-Rtuj6z9J.js"></script>
+  <script type="module" crossorigin src="./index-DLpeW9hS.js"></script>
 </head>
 <body>
 <div id="stage">
