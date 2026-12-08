@@ -1,6 +1,6 @@
 /* 自動產生(vite.sample3d.config.ts 的 offlineCache);不要手改 */
-const CACHE = 'poker3d-5cd828cd6f55';
-const ASSETS = ["./","./flat.html","./flat-Do3GW_cT.js","./index-hA_oUJNc.js","./splash-CZroZQjm.js","./splash-guff09WA.webp","./apple-touch-icon.png","./art/splash.webp","./cards/atlas.webp","./icon-192.png","./icon-512.png","./manifest.webmanifest","./models/river-otter-q.glb","./models/snow-leopard-q.glb"];
+const CACHE = 'poker3d-e5c93f9b54fa';
+const ASSETS = ["./","./flat.html","./flat-CiwTIHjL.js","./index-BOHtwE2X.js","./splash-DLtNZUs9.js","./splash-guff09WA.webp","./apple-touch-icon.png","./art/splash.webp","./cards/atlas.webp","./icon-192.png","./icon-512.png","./manifest.webmanifest","./models/river-otter-q.glb","./models/snow-leopard-q.glb","./sfx/allin.wav","./sfx/bet.wav","./sfx/call.wav","./sfx/check.wav","./sfx/fold.wav"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

@@ -172,8 +172,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 #decide{position:absolute;right:calc(6px + var(--sr));bottom:calc(6px + var(--sb));display:none;flex-direction:column;align-items:flex-end;gap:6px}
 #decide.on{display:flex}
 #decide .row{display:flex;gap:6px}
-#raise{display:none;flex-direction:column;align-items:flex-end;gap:5px}
+#raise{display:none;flex-direction:row;align-items:flex-end;gap:6px}
 #raise.on{display:flex}
+#raiseL{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+/* 加注拉桿:往上拉加大,頂端 = 全下(2026-12-08) */
+#slider{position:relative;width:54px;height:150px;box-sizing:border-box;border:2.5px solid #1a1423;border-radius:12px;background:#fff5dc;box-shadow:0 3px 0 #1a1423;overflow:hidden;touch-action:none;cursor:ns-resize}
+#slider .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:#ffa84a}
+#slider.all .fill{background:#ff7a6b}
+#slider .thumb{position:absolute;left:4px;right:4px;bottom:0;height:20px;box-sizing:border-box;border:2.5px solid #1a1423;border-radius:7px;background:#ffe066;box-shadow:0 2px 0 #1a1423}
+#slider .thumb::before{content:'';position:absolute;left:9px;right:9px;top:5px;height:2px;background:#1a1423;box-shadow:0 4px 0 #1a1423}
+#slider.drag .thumb{background:#fff}
+#slider .cap{position:absolute;top:2px;left:0;right:0;text-align:center;font-size:10px;font-weight:900;font-style:normal;color:#1a1423;pointer-events:none;z-index:1}
 button{font:inherit;font-weight:800;border-radius:12px;border:2.5px solid #1a1423;color:#1a1423;box-shadow:0 3px 0 #1a1423;line-height:1.15;cursor:pointer}
 button:active{transform:translateY(3px);box-shadow:none}
 button b{font-family:Menlo,monospace}
@@ -249,8 +258,8 @@ button b{font-family:Menlo,monospace}
 #lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-hA_oUJNc.js"></script>
-  <link rel="modulepreload" crossorigin href="./splash-CZroZQjm.js">
+  <script type="module" crossorigin src="./index-BOHtwE2X.js"></script>
+  <link rel="modulepreload" crossorigin href="./splash-DLtNZUs9.js">
 </head>
 <body>
 <div id="splash"><img class="bg" src="./art/splash.webp" alt=""><div class="title"><span class="w1">POKER</span><span class="w2">FACE</span></div><div class="chips"><i></i><i></i><i></i></div><div class="load">載入中…</div></div>
@@ -279,8 +288,11 @@ button b{font-family:Menlo,monospace}
   <div id="decide">
     <div id="think"><i id="thinkFill"></i><span id="thinkText"></span></div>
     <div id="raise">
-      <div id="presets" class="row"></div>
-      <div id="adj"><button class="step" id="minusBtn">−</button><button id="goBtn"></button><button class="step" id="plusBtn">＋</button></div>
+      <div id="raiseL">
+        <div id="presets" class="row"></div>
+        <div id="adj"><button class="step" id="minusBtn">−</button><button id="goBtn"></button><button class="step" id="plusBtn">＋</button></div>
+      </div>
+      <div id="slider"><i class="cap">全下</i><div class="fill"></div><div class="thumb"></div></div>
     </div>
     <div class="row">
       <button class="big" id="foldBtn">棄牌</button>

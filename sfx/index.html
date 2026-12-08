@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POKER FACE 音效試聽</title>
+<style>
+body{margin:0;padding:18px 16px 40px;background:#1a1423;color:#fff5dc;font:15px/1.5 -apple-system,"PingFang TC",sans-serif}
+h1{font-size:22px;margin:0 0 4px}p.sub{margin:0 0 16px;color:#cdb48a;font-size:13px}
+.s{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 12px;border:2.5px solid #000;border-radius:12px;background:#2a2238}
+.s button{flex:none;width:64px;height:48px;border-radius:12px;border:2.5px solid #1a1423;box-shadow:0 3px 0 #000;background:#ffe066;font-size:20px;font-weight:900}
+.s button:active{transform:translateY(3px);box-shadow:none}
+.s b{display:block;font-size:16px}.s span{font-size:12px;color:#cdb48a}
+.note{margin-top:18px;font-size:12px;color:#a8a0b8}
+</style></head><body>
+<h1>POKER FACE 音效試聽</h1>
+<p class="sub">從你的短影音與音效素材取出的真實音效。點黃色按鈕播放;聽了不對的跟我說哪一個,我換掉。</p>
+<div class="s"><button data-k="bet" data-src="bet.wav">▶</button><div><b>下注／加注</b><span>有人下注、加注時。來源:音效合輯原版(和影片裡 32 次比對,相似度 0.94)</span></div></div>
+<div class="s"><button data-k="call" data-src="call.wav">▶</button><div><b>跟注</b><span>有人跟注時。來源:影片裡 16 次對齊後濾掉背景音樂</span></div></div>
+<div class="s"><button data-k="check" data-src="check.wav">▶</button><div><b>過牌(叩叩)</b><span>有人過牌時,敲桌兩下。來源:你的 check.m4a</span></div></div>
+<div class="s"><button data-k="fold" data-src="fold.wav">▶</button><div><b>棄牌</b><span>有人棄牌時。來源:影片裡 6 次對齊後濾掉背景音樂(次數少,可能還有一點雜音)</span></div></div>
+<div class="s"><button data-k="allin" data-src="allin.wav">▶</button><div><b>ALL IN</b><span>有人全下時。來源:影片裡 8 次對齊後濾掉背景音樂</span></div></div>
+<p class="note">翻公牌、發牌、贏牌、輪到你、進錢圈、全下等開牌的心跳:影片裡找不到固定的音效,遊戲裡維持原本的合成音。<br>⚠ 這些錄音來自網路上的免費音效合輯與你的影片,正式公開販售前要確認授權。</p>
+<script>
+const cache = {};
+document.querySelectorAll('button[data-k]').forEach((b) => b.addEventListener('click', () => {
+  const a = cache[b.dataset.k] || (cache[b.dataset.k] = new Audio(b.dataset.src));
+  a.currentTime = 0; a.play();
+}));
+</script>
+</body></html>
