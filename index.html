@@ -4,9 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1B2340">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="POKER FACE">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
 <title>POKER FACE 3D</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'PingFang TC','Noto Sans TC',system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+/* 載入畫面(和 2D 版同一套:海灘籌碼圖＋POKER FACE 標誌＋跳動籌碼;程式還沒下載完就看得到,main.js 準備好後淡出) */
+#splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;overflow:hidden;background:#7BE6D6;transition:opacity .45s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash .bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;transform-origin:78% 62%;animation:spBg 6s ease-in-out infinite alternate}
+#splash .title,.lb-logo{font-family:'Arial Rounded MT Bold','Avenir Next Rounded','Avenir Next',system-ui,sans-serif;font-weight:900;line-height:.95;letter-spacing:.03em;text-shadow:.06em 0 0 #1B2340,-.06em 0 0 #1B2340,0 .06em 0 #1B2340,0 -.06em 0 #1B2340,.06em .06em 0 #1B2340,-.06em .06em 0 #1B2340,.06em -.06em 0 #1B2340,-.06em -.06em 0 #1B2340,0 .14em 0 rgba(27,35,64,.35)}
+#splash .title{position:absolute;left:6%;top:14%;font-size:min(17vh,12vw)}
+#splash .title span{display:block;opacity:0;animation:spPop .7s cubic-bezier(.2,1.6,.4,1) .15s forwards,spFloat 2.4s ease-in-out 1s infinite alternate}
+#splash .title .w1,.lb-logo .w1{color:#FF7A1A}
+#splash .title .w2,.lb-logo .w2{color:#FFF4D6;margin-left:.5em}
+#splash .title .w2{animation-delay:.35s,1.2s}
+#splash .chips{position:absolute;left:6.5%;top:62%;display:flex}
+#splash .chips i{width:26px;height:26px;margin-right:12px;border-radius:50%;box-sizing:border-box;border:5px dashed #FFF4D6;box-shadow:0 0 0 2px #1B2340,0 4px 0 2px rgba(27,35,64,.3);animation:spHop .9s ease-in-out infinite}
+#splash .chips i:nth-child(1){background:#D7263D}
+#splash .chips i:nth-child(2){background:#2E6FD8;animation-delay:.15s}
+#splash .chips i:nth-child(3){background:#FF7A1A;animation-delay:.3s}
+#splash .load{position:absolute;left:6.5%;top:calc(62% + 40px);font-size:15px;font-weight:900;letter-spacing:.12em;color:#FFF4D6;text-shadow:2px 0 0 #1B2340,-2px 0 0 #1B2340,0 2px 0 #1B2340,0 -2px 0 #1B2340;max-width:80%}
+@keyframes spBg{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes spPop{0%{opacity:0;transform:translateY(-.5em) scale(.6)}60%{opacity:1;transform:translateY(.06em) scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes spFloat{from{transform:translateY(0)}to{transform:translateY(-.08em)}}
+@keyframes spHop{0%,60%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(180deg)}}
+@media (orientation:portrait) and (pointer:coarse){#splash{top:50%;left:50%;right:auto;bottom:auto;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}#splash .title{font-size:min(17vw,12vh)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .title span{opacity:1}}
+/* 選模式(2026-12-08 重做):背景同載入畫面,第一頁三個大按鈕,多桌第二頁選賽事與買入 */
+.lobby{position:absolute;top:0;left:0;right:0;bottom:0;z-index:7;display:none;overflow:hidden;color:#1a1423}
+.lobby.on{display:block}
+.lb-bg{position:absolute;inset:0;background:#7BE6D6 url(./art/splash.webp) 72% 50%/cover no-repeat}
+.lb-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,35,64,.0) 0%,rgba(27,35,64,.0) 38%,rgba(27,35,64,.55) 100%)}
+.lb-home{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 calc(28px + var(--sr)) 0 calc(28px + var(--sl));gap:20px}
+.lb-logo{font-size:min(92px,22vh);align-self:center}
+.lb-logo span{display:block}
+.lb-logo .sub{font-size:.2em;letter-spacing:.3em;color:#FFF4D6;margin:.5em 0 0 .3em;text-shadow:2px 0 0 #1B2340,-2px 0 0 #1B2340,0 2px 0 #1B2340,0 -2px 0 #1B2340}
+.lb-modes{display:flex;flex-direction:column;gap:12px;width:min(360px,46%)}
+.lb-mode{display:flex;align-items:center;gap:12px;height:70px;padding:0 16px;text-align:left;border-radius:18px;border:3px solid #1B2340;box-shadow:0 5px 0 #1B2340;background:#FFF6E0}
+.lb-mode i{width:40px;height:40px;flex:none;display:block}
+.lb-mode i svg{width:100%;height:100%;display:block}
+.lb-mode b{display:block;font-size:19px;letter-spacing:.04em}
+.lb-mode small{display:block;font-size:11.5px;font-weight:700;color:#6b5a45;margin-top:2px}
+.lb-mode.quick{background:#FFE14D}.lb-mode.mtt{background:#9BE3A8}.lb-mode.resume{background:#FFF6E0}
+.lb-mode:disabled{opacity:.55;box-shadow:0 2px 0 #1B2340;transform:translateY(3px)}
+.lb-notice{position:absolute;left:50%;bottom:calc(34px + var(--sb));transform:translateX(-50%);max-width:70%;padding:4px 12px;border-radius:10px;background:#fff;border:2px solid #b3263a;color:#b3263a;font-size:12px;font-weight:800}
+.lb-foot{position:absolute;right:calc(14px + var(--sr));bottom:calc(8px + var(--sb));font-size:10.5px;font-weight:700;color:#FFF4D6;text-shadow:0 1px 2px #1B2340}
+.lb-mttp{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(8px + var(--st)) calc(16px + var(--sr)) calc(8px + var(--sb)) calc(16px + var(--sl));background:rgba(255,246,224,.93)}
+.lb-head{display:flex;align-items:center;gap:12px;height:36px}
+.lb-head b{font-size:20px;letter-spacing:.06em}
+.lb-ev{font-size:11px;font-weight:800;color:#6b5a45}
+.lb-back{height:32px;padding:0 12px;font-size:14px;background:#fff;border-radius:10px}
+.lb-sec{margin:6px 0 4px;font-size:12px;font-weight:900;color:#1B2340;display:flex;align-items:center;gap:10px}
+.legend{display:flex;gap:8px;font-size:10px;font-weight:800;color:#6b5a45}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:2px;border:1px solid #1B2340;vertical-align:-1px}
+.lb-row{display:flex;gap:10px}
+.lb-card{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px 12px;text-align:left;border-radius:14px;border:2.5px solid #1B2340;box-shadow:0 3px 0 #1B2340;background:#fff}
+.lb-card.sel{background:#FFE14D;box-shadow:0 3px 0 #1B2340,inset 0 0 0 3px #FF7A1A}
+.lb-card.ev b{font-size:15px}.lb-card.ev small{font-size:11px;font-weight:700;color:#6b5a45}
+.lb-card.tier .price{font-size:22px;font-family:Menlo,'SF Mono',monospace}
+.lb-card.tier .tname{font-size:12px;font-weight:900}
+.lb-card.tier .crowd{font-size:11px;font-weight:800;color:#6b5a45}
+.lb-card.tier .bar{display:flex;width:100%;height:9px;border-radius:5px;overflow:hidden;border:1.5px solid #1B2340;margin:3px 0 2px}
+.lb-card.tier .bar i{display:block;height:100%}
+.lb-card.tier .pool{font-size:10.5px;font-weight:800;color:#1B2340}
+.lb-bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px}
+.lb-level{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.lb-level button{width:30px;height:30px;padding:0;font-size:16px;background:#fff;border-radius:9px}
+.lb-level b{font-family:Menlo,monospace;font-size:16px;min-width:20px;text-align:center}
+.lb-start{height:46px;padding:0 22px;font-size:16px;background:#59D47A;border-radius:14px;border:3px solid #1B2340;box-shadow:0 4px 0 #1B2340}
 /* 安全區域(瀏海、動態島、圓角、底部橫條):手機直拿時舞台轉 90 度,main.js 換算成舞台的上下左右存進 --sl/--st/--sr/--sb */
 #safe{position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);visibility:hidden;pointer-events:none}
 #stage{position:absolute;left:50%;top:50%;touch-action:none;overflow:hidden;--sl:0px;--st:0px;--sr:0px;--sb:0px}
@@ -39,12 +110,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 .lbl{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;display:none;will-change:transform}
 .lbl.on{display:block}
 .act{padding:1px 7px;border-radius:8px;border:2px solid #1a1423;background:#fff5dc;color:#1a1423;font-size:12.5px;font-weight:800}
+.act.betn{background:rgba(255,224,102,.92);font-family:Menlo,monospace;font-size:11.5px;padding:0 6px}
 .act.think{background:#ffe066}.act.fold,.act.out{background:#b4accb}.act.call,.act.check{background:#6fd36b}.act.bet,.act.raise{background:#ffa84a}.act.allin{background:#e83b3b;color:#fff}.act.win{background:#ff5cb8;color:#fff}.act.say{background:#fff;font-weight:700;border-radius:10px}
 .chipn{padding:0 5px;border-radius:6px;background:rgba(255,255,255,.72);color:#1a1423;font-size:11px;font-weight:800;font-family:Menlo,monospace;border:1px solid rgba(26,20,35,.35)}
 .betn{padding:0 5px;border-radius:6px;background:rgba(255,224,102,.9);color:#1a1423;font-size:11.5px;font-weight:800;font-family:Menlo,monospace;border:1.5px solid #1a1423}
 .hand{padding:1px 8px;border-radius:8px;border:2px solid #1a1423;background:#ffe066;color:#1a1423;font-size:13px;font-weight:900}
 .hand.win{background:#ff5cb8;color:#fff}
-#pot{padding:1px 8px;border-radius:9px;border:2px solid #1a1423;background:rgba(255,245,220,.95);font-size:13px;font-weight:700;color:#1a1423}
+/* 底池:畫面正中間、白色半透明;只算已經收進底池的(這條街的下注不算) */
+#pot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;padding:2px 12px;border-radius:10px;border:1.5px solid rgba(26,20,35,.45);background:rgba(255,255,255,.62);font-size:15px;font-weight:800;color:#1a1423;pointer-events:none;white-space:nowrap}
+#pot.on{display:block}
 #pot b{font-family:Menlo,monospace}
 /* 你的位置與籌碼:畫面中下方、手牌上面一點;白色半透明 */
 #you{position:absolute;left:50%;bottom:calc(16.5% + var(--sb) * .2);transform:translateX(-50%);transition:opacity .15s;padding:1px 10px;border-radius:9px;background:rgba(255,255,255,.62);border:1.5px solid rgba(26,20,35,.4);font-size:14px;font-weight:900;color:#1a1423;pointer-events:none;white-space:nowrap;font-family:Menlo,'SF Mono',monospace;display:none}
@@ -87,29 +161,82 @@ button b{font-family:Menlo,monospace}
 .card table{margin:6px auto;border-collapse:collapse;font-size:12.5px}
 .card td{padding:1px 8px}
 .card tr.me{background:#ffe066;font-weight:900}
-#loading,#lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
+/* 思考時間條(輪到你時,在決策按鈕上方) */
+#think{position:relative;width:100%;min-width:200px;height:16px;border-radius:8px;border:2px solid #1a1423;background:rgba(255,255,255,.75);overflow:hidden}
+#thinkFill{position:absolute;left:0;top:0;bottom:0;width:0;background:#6fd36b}
+#thinkText{position:relative;display:block;text-align:center;font-size:10.5px;font-weight:900;line-height:12px;color:#1a1423}
+/* 點對手看資料 */
+#pinfo{position:absolute;left:0;top:0;display:none;flex-direction:column;align-items:center;gap:1px;padding:4px 10px;border-radius:10px;border:2px solid #1a1423;background:rgba(255,255,255,.92);font-size:12px;font-weight:800;color:#1a1423;pointer-events:none;white-space:nowrap;z-index:4;box-shadow:0 3px 0 rgba(26,20,35,.4)}
+#pinfo.on{display:flex}
+#pinfo>b{font-size:14px}
+#pinfo span b{font-family:Menlo,monospace}
+/* 進錢圈、決賽桌的大字公告與彩帶 */
+#announce{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) scale(.6);opacity:0;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;z-index:6;text-align:center}
+#announce b{font-family:'Arial Rounded MT Bold','Avenir Next Rounded','Avenir Next',system-ui,sans-serif;font-size:46px;font-weight:900;color:#ffe066;letter-spacing:.06em;text-shadow:.06em 0 0 #1B2340,-.06em 0 0 #1B2340,0 .06em 0 #1B2340,0 -.06em 0 #1B2340,0 .12em 0 rgba(27,35,64,.4)}
+#announce span{padding:3px 12px;border-radius:10px;background:rgba(27,35,64,.85);color:#fff5dc;font-size:14px;font-weight:800}
+#announce.on{animation:annIn 3.6s ease forwards}
+@keyframes annIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}10%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}16%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+#confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5;display:none}
+#confetti.on{display:block}
+#confetti i{position:absolute;top:-12px;width:8px;height:12px;border:1.5px solid #1B2340;border-radius:2px;animation:confFall linear forwards}
+@keyframes confFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(calc(100vh + 40px)) rotate(540deg)}}
+/* 手牌紀錄 */
+#histOv{position:absolute;inset:0;z-index:8;display:none;background:rgba(14,10,24,.8);padding:calc(8px + var(--st)) calc(10px + var(--sr)) calc(8px + var(--sb)) calc(10px + var(--sl));box-sizing:border-box}
+#histOv.on{display:block}
+.hist{height:100%;display:flex;flex-direction:column;background:#fff5dc;border:3px solid #1a1423;border-radius:14px;overflow:hidden;color:#1a1423}
+.hist-head{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:2px solid #1a1423}
+.hist-head b{font-size:16px}
+.hist-head button{margin-left:auto;height:32px;padding:0 14px;background:#fff;font-size:13px}
+.hist .muted{color:#7d7396;font-size:11px;font-weight:700}
+.hist-body{flex:1;display:flex;min-height:0}
+.hist-list{width:200px;overflow-y:auto;border-right:2px solid #1a1423;padding:4px;display:flex;flex-direction:column;gap:4px}
+.hl-item{display:flex;align-items:center;gap:6px;padding:4px 8px;text-align:left;font-size:12px;border-radius:9px;border:2px solid #1a1423;box-shadow:none;background:#fff}
+.hl-item.sel{background:#ffe066}
+.hl-item .delta{margin-left:auto;font-family:Menlo,monospace;font-weight:900}
+.hl-item .delta.up{color:#1f8a3b}.hl-item .delta.down{color:#c0262d}
+.hc{display:inline-block;margin-left:3px;padding:0 3px;border-radius:4px;border:1.5px solid #1a1423;background:#fff;font-family:Menlo,monospace;font-weight:900;font-size:11.5px;color:#1a1423}
+.hc.red{color:#d3202f}
+.hist-detail{flex:1;overflow-y:auto;padding:6px 12px;font-size:12px}
+.hd-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:800}
+.hd-players{display:flex;flex-wrap:wrap;gap:3px 12px;margin:6px 0;font-size:11.5px}
+.hd-players .me{font-weight:900;color:#2a5bd7}
+.hd-players i{font-style:normal;font-family:Menlo,monospace;color:#6b5a45}
+.hd-steps .st{padding:2px 0;border-bottom:1px dashed #d8ccb0}
+.hd-steps .st.street{font-weight:900;color:#2a5bd7;border-bottom:none;margin-top:4px}
+.hd-steps .st.result{font-weight:800;color:#a3172f}
+.hd-steps .st.info{color:#6b5a45}
+.hd-sum{margin-top:6px;font-weight:900}
+#lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-B_Y5MS83.js"></script>
-  <link rel="modulepreload" crossorigin href="./director-DCtuY_7L.js">
+  <script type="module" crossorigin src="./index-Bc347M-8.js"></script>
+  <link rel="modulepreload" crossorigin href="./splash-CkbV0-TE.js">
 </head>
 <body>
+<div id="splash"><img class="bg" src="./art/splash.webp" alt=""><div class="title"><span class="w1">POKER</span><span class="w2">FACE</span></div><div class="chips"><i></i><i></i><i></i></div><div class="load">載入中…</div></div>
 <div id="safe"></div>
 <div id="stage">
   <canvas id="c"></canvas>
   <div id="labels"></div>
-  <div id="pot" class="lbl"></div>
+  <div id="pot"></div>
   <div id="board"></div>
   <div id="banner"></div>
   <div id="you"></div>
   <div id="toast"></div>
+  <div id="pinfo"></div>
+  <div id="confetti"></div>
+  <div id="announce"></div>
+  <div id="histOv"></div>
   <button id="menuBtn" aria-label="選單">≡</button>
   <div id="menu">
+    <button id="histBtn">手牌紀錄</button>
     <button id="speedBtn">速度:快</button>
+    <button id="sfxBtn">音效:開</button>
     <button id="flatBtn">改用 2D 畫面</button>
     <button id="quitBtn">放棄這一場</button>
   </div>
   <div id="decide">
+    <div id="think"><i id="thinkFill"></i><span id="thinkText"></span></div>
     <div id="raise">
       <div id="presets" class="row"></div>
       <div id="adj"><button class="step" id="minusBtn">−</button><button id="goBtn"></button><button class="step" id="plusBtn">＋</button></div>
@@ -122,9 +249,8 @@ button b{font-family:Menlo,monospace}
   </div>
   <div id="stats"></div>
   <div id="boardFull"></div>
-  <div id="lobby" class="ov"><div class="card" id="lobbyCard"></div></div>
+  <div id="lobby" class="lobby"></div>
   <div id="pauseOv" class="ov"><div class="card" id="pauseCard"></div></div>
-  <div id="loading">載入中…</div>
   <div id="lost">畫面被手機系統暫時收回了<br>(操作已鎖住,等它恢復)</div>
 </div>
 </body>
