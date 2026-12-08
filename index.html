@@ -4,21 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>POKER FACE 3D 小樣品</title>
+<title>POKER FACE 3D</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'PingFang TC','Noto Sans TC',system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-#stage{position:absolute;left:50%;top:50%;touch-action:none;overflow:hidden}
+/* 安全區域(瀏海、動態島、圓角、底部橫條):手機直拿時舞台轉 90 度,main.js 換算成舞台的上下左右存進 --sl/--st/--sr/--sb */
+#safe{position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);visibility:hidden;pointer-events:none}
+#stage{position:absolute;left:50%;top:50%;touch-action:none;overflow:hidden;--sl:0px;--st:0px;--sr:0px;--sb:0px}
 #c{position:absolute;display:block}
 .num,#board .time,#boardFull .clockbig,#boardFull b{font-family:Menlo,'SF Mono',Consolas,monospace;font-weight:700}
-/* 計分板(照現場時鐘的排法):黑底、藍框、白字、黃色大時間 */
-#board{position:absolute;left:6px;top:6px;padding:4px 8px 5px;background:rgba(11,10,20,.88);border:2px solid #1f6fa8;border-radius:6px;color:#e8e2f5;font-size:12px;line-height:1.35;cursor:pointer;box-shadow:0 2px 0 #0e2c52}
-#board .r1{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
+/* 計分板(照現場時鐘的排法):黑底、藍框、白字、黃色大時間;避開安全區域、縮小 */
+#board{position:absolute;left:calc(6px + var(--sl));top:calc(5px + var(--st));padding:3px 7px 4px;background:rgba(11,10,20,.86);border:2px solid #1f6fa8;border-radius:6px;color:#e8e2f5;font-size:10.5px;line-height:1.3;cursor:pointer;box-shadow:0 2px 0 #0e2c52;max-width:46%}
+#board .r1{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 #board .lv,#board .brk{color:#7cc0ea}
 #board .lv b,#board .brk b{color:#fff;font-family:Menlo,monospace}
-#board .time{color:#ffe066;font-size:26px;line-height:1.05}
-#board .r2{color:#7cc0ea;white-space:nowrap}
+#board .time{color:#ffe066;font-size:20px;line-height:1.05}
+#board .r2{color:#7cc0ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #board .r2 b{color:#fff;font-weight:700}
-#boardFull{display:none;position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(6,6,14,.96);color:#fff;z-index:8;padding:10px 14px;box-sizing:border-box;cursor:pointer}
+#board .badge{padding:0 4px;border-radius:4px;background:#ffe066;color:#1a1423;font-weight:900}
+#boardFull{display:none;position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(6,6,14,.96);color:#fff;z-index:8;padding:10px calc(14px + var(--sr)) 10px calc(14px + var(--sl));box-sizing:border-box;cursor:pointer}
 #boardFull.open{display:block}
 #boardFull .ev{text-align:center;color:#7cc0ea;font-size:13px;margin-bottom:6px;border-bottom:2px solid #1f6fa8;padding-bottom:4px}
 #boardFull .grid{display:flex;gap:12px;height:calc(100% - 52px)}
@@ -28,48 +31,88 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 #boardFull .pay b{color:#ffe066}
 #boardFull .gap{justify-content:center!important;color:#7d7396}
 #boardFull .mid{flex:1;text-align:center}
-#boardFull .clockbig{font-size:64px;color:#ffe066;line-height:1;margin:2px 0 6px}
+#boardFull .clockbig{font-size:60px;color:#ffe066;line-height:1;margin:2px 0 6px}
 #boardFull .row{display:flex;justify-content:center;gap:26px;font-size:18px}
-#boardFull .side{width:150px;border-left:2px solid #1f6fa8;padding-left:10px;font-size:16px}
+#boardFull .side{width:150px;border-left:2px solid #1f6fa8;padding-left:10px;font-size:15px}
 #boardFull .close{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:11px;color:#7d7396}
-/* 標籤、底池、你的籌碼、提示 */
-.tag{position:absolute;left:0;top:0;padding:1px 7px;border-radius:8px;border:2px solid #1a1423;background:#fff5dc;color:#1a1423;font-size:13px;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
-.tag.on{opacity:1}
-.tag.think{background:#ffe066}.tag.fold{background:#b4accb}.tag.call{background:#6fd36b}.tag.raise{background:#ffa84a}.tag.win{background:#ff5cb8;color:#fff}
-#pot{position:absolute;left:0;top:0;padding:1px 8px;border-radius:9px;border:2px solid #1a1423;background:rgba(255,245,220,.95);font-size:13px;font-weight:700;color:#1a1423;white-space:nowrap;pointer-events:none}
-#pot b,#you b{font-family:Menlo,monospace}
-#you{position:absolute;left:6px;bottom:6px;padding:2px 8px;border-radius:8px;border:2px solid #1a1423;background:rgba(255,245,220,.95);font-size:13px;font-weight:700;color:#1a1423;pointer-events:none}
-#toast{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);padding:5px 12px;border-radius:10px;border:2px solid #1a1423;background:#ffe066;color:#1a1423;font-size:15px;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+/* 跟著桌上東西走的標籤:行動、籌碼數、下注額、牌型 */
+.lbl{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;display:none;will-change:transform}
+.lbl.on{display:block}
+.act{padding:1px 7px;border-radius:8px;border:2px solid #1a1423;background:#fff5dc;color:#1a1423;font-size:12.5px;font-weight:800}
+.act.think{background:#ffe066}.act.fold,.act.out{background:#b4accb}.act.call,.act.check{background:#6fd36b}.act.bet,.act.raise{background:#ffa84a}.act.allin{background:#e83b3b;color:#fff}.act.win{background:#ff5cb8;color:#fff}.act.say{background:#fff;font-weight:700;border-radius:10px}
+.chipn{padding:0 5px;border-radius:6px;background:rgba(255,255,255,.72);color:#1a1423;font-size:11px;font-weight:800;font-family:Menlo,monospace;border:1px solid rgba(26,20,35,.35)}
+.betn{padding:0 5px;border-radius:6px;background:rgba(255,224,102,.9);color:#1a1423;font-size:11.5px;font-weight:800;font-family:Menlo,monospace;border:1.5px solid #1a1423}
+.hand{padding:1px 8px;border-radius:8px;border:2px solid #1a1423;background:#ffe066;color:#1a1423;font-size:13px;font-weight:900}
+.hand.win{background:#ff5cb8;color:#fff}
+#pot{padding:1px 8px;border-radius:9px;border:2px solid #1a1423;background:rgba(255,245,220,.95);font-size:13px;font-weight:700;color:#1a1423}
+#pot b{font-family:Menlo,monospace}
+/* 你的位置與籌碼:畫面中下方、手牌上面一點;白色半透明 */
+#you{position:absolute;left:50%;bottom:calc(16.5% + var(--sb) * .2);transform:translateX(-50%);transition:opacity .15s;padding:1px 10px;border-radius:9px;background:rgba(255,255,255,.62);border:1.5px solid rgba(26,20,35,.4);font-size:14px;font-weight:900;color:#1a1423;pointer-events:none;white-space:nowrap;font-family:Menlo,'SF Mono',monospace;display:none}
+#you.on{display:block}
+#you.peek{opacity:.15}
+#toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);padding:5px 12px;border-radius:10px;border:2px solid #1a1423;background:#ffe066;color:#1a1423;font-size:15px;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;z-index:5}
 #toast.on{opacity:1}
+#banner{position:absolute;left:50%;top:calc(6px + var(--st));transform:translateX(-50%);max-width:52%;padding:3px 10px;border-radius:9px;background:rgba(26,20,35,.82);color:#fff5dc;font-size:12px;font-weight:700;text-align:center;pointer-events:none;display:none;line-height:1.35}
+#banner.on{display:block}
 /* 決策按鈕:只在輪到你時出現 */
-#decide{position:absolute;right:6px;bottom:6px;display:none;flex-direction:column;align-items:flex-end;gap:6px}
+#decide{position:absolute;right:calc(6px + var(--sr));bottom:calc(6px + var(--sb));display:none;flex-direction:column;align-items:flex-end;gap:6px}
 #decide.on{display:flex}
 #decide .row{display:flex;gap:6px}
-#raise{display:none;gap:5px}
+#raise{display:none;flex-direction:column;align-items:flex-end;gap:5px}
 #raise.on{display:flex}
-button{font:inherit;font-weight:800;border-radius:12px;border:2.5px solid #1a1423;color:#1a1423;box-shadow:0 3px 0 #1a1423;line-height:1.15}
+button{font:inherit;font-weight:800;border-radius:12px;border:2.5px solid #1a1423;color:#1a1423;box-shadow:0 3px 0 #1a1423;line-height:1.15;cursor:pointer}
 button:active{transform:translateY(3px);box-shadow:none}
 button b{font-family:Menlo,monospace}
 .big{min-width:78px;height:52px;font-size:14px;padding:0 10px}
 #foldBtn{background:#b4accb}#callBtn{background:#6fd36b}#raiseBtn{background:#ffa84a}
-#raise button{min-width:62px;height:44px;font-size:12px;background:#fff5dc}
-#raise button:last-child{background:#ff7a6b}
-#stats{display:none;position:absolute;left:6px;bottom:34px;padding:3px 6px;background:rgba(22,17,24,.8);color:#fff5dc;font-size:10px;line-height:1.4;border-radius:6px;pointer-events:none}
-#loading,#lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9}
-#lost{display:none;background:rgba(22,17,24,.92);text-align:center;padding:20px}
+#presets button{min-width:60px;height:42px;font-size:11.5px;background:#fff5dc;padding:0 6px}
+#presets button.sel{background:#ffe066}
+#presets button.all{background:#ff7a6b}
+#adj{display:flex;gap:5px;align-items:stretch}
+#adj .step{width:42px;height:44px;font-size:20px;background:#fff5dc;padding:0}
+#goBtn{min-width:132px;height:44px;font-size:13px;background:#ffa84a;padding:0 8px}
+#menuBtn{position:absolute;right:calc(6px + var(--sr));top:calc(5px + var(--st));width:38px;height:34px;font-size:18px;background:rgba(255,245,220,.9);padding:0}
+#menu{position:absolute;right:calc(6px + var(--sr));top:calc(46px + var(--st));display:none;flex-direction:column;gap:6px;z-index:6}
+#menu.on{display:flex}
+#menu button{height:38px;font-size:13px;background:#fff5dc;padding:0 12px;text-align:left}
+#stats{display:none;position:absolute;left:calc(6px + var(--sl));bottom:calc(6px + var(--sb));padding:3px 6px;background:rgba(22,17,24,.8);color:#fff5dc;font-size:10px;line-height:1.4;border-radius:6px;pointer-events:none}
+.ov{position:absolute;top:0;left:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;z-index:7;background:rgba(14,10,24,.78)}
+.ov.on{display:flex}
+.card{background:#fff5dc;border:3px solid #1a1423;border-radius:16px;box-shadow:0 5px 0 #1a1423;padding:14px 20px;color:#1a1423;text-align:center;max-width:80%;max-height:86%;overflow:auto}
+.card h1{margin:0 0 4px;font-size:26px;letter-spacing:.04em}
+.card p{margin:6px 0;font-size:13px;line-height:1.5}
+.card .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.card .btns button{height:46px;padding:0 16px;font-size:14px;background:#6fd36b}
+.card .btns button.alt{background:#fff}
+.card table{margin:6px auto;border-collapse:collapse;font-size:12.5px}
+.card td{padding:1px 8px}
+.card tr.me{background:#ffe066;font-weight:900}
+#loading,#lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
+#lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-DM3GPHh7.js"></script>
+  <script type="module" crossorigin src="./index-B_Y5MS83.js"></script>
+  <link rel="modulepreload" crossorigin href="./director-DCtuY_7L.js">
 </head>
 <body>
+<div id="safe"></div>
 <div id="stage">
   <canvas id="c"></canvas>
+  <div id="labels"></div>
+  <div id="pot" class="lbl"></div>
   <div id="board"></div>
-  <div id="pot"></div>
+  <div id="banner"></div>
   <div id="you"></div>
   <div id="toast"></div>
+  <button id="menuBtn" aria-label="選單">≡</button>
+  <div id="menu">
+    <button id="speedBtn">速度:快</button>
+    <button id="flatBtn">改用 2D 畫面</button>
+    <button id="quitBtn">放棄這一場</button>
+  </div>
   <div id="decide">
     <div id="raise">
-      <button data-amt="0"></button><button data-amt="0"></button><button data-amt="0"></button><button data-amt="0"></button>
+      <div id="presets" class="row"></div>
+      <div id="adj"><button class="step" id="minusBtn">−</button><button id="goBtn"></button><button class="step" id="plusBtn">＋</button></div>
     </div>
     <div class="row">
       <button class="big" id="foldBtn">棄牌</button>
@@ -79,6 +122,8 @@ button b{font-family:Menlo,monospace}
   </div>
   <div id="stats"></div>
   <div id="boardFull"></div>
+  <div id="lobby" class="ov"><div class="card" id="lobbyCard"></div></div>
+  <div id="pauseOv" class="ov"><div class="card" id="pauseCard"></div></div>
   <div id="loading">載入中…</div>
   <div id="lost">畫面被手機系統暫時收回了<br>(操作已鎖住,等它恢復)</div>
 </div>
