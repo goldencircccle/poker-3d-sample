@@ -1,6 +1,6 @@
 /* 自動產生(vite.sample3d.config.ts 的 offlineCache);不要手改 */
-const CACHE = 'poker3d-43a62af3dbc2';
-const ASSETS = ["./","./flat.html","./flat-pmsHiUSR.js","./index-C0pl1Sy3.css","./index-DFHjTWMC.js","./splash-BCg48Zmb.js","./splash-guff09WA.webp","./apple-touch-icon.png","./art/logo.webp","./art/splash.webp","./cards/atlas.webp","./icon-192.png","./icon-512.png","./manifest.webmanifest","./models/panda-q.glb","./models/rabbit-dealer-q.glb","./models/river-otter-q.glb","./models/snow-leopard-q.glb","./sfx/allin.wav","./sfx/bet.wav","./sfx/bubble.wav","./sfx/call.wav","./sfx/check.wav","./sfx/chips1.wav","./sfx/chips2.wav","./sfx/chips3.wav","./sfx/deal1.wav","./sfx/deal2.wav","./sfx/deal3.wav","./sfx/deal4.wav","./sfx/flip1.wav","./sfx/flip2.wav","./sfx/flip3.wav","./sfx/fold.wav","./sfx/heart.wav","./sfx/turn.wav","./sfx/win.wav"];
+const CACHE = 'poker3d-4cf83d2a3102';
+const ASSETS = ["./","./flat.html","./flat-pmsHiUSR.js","./index-C5z3O9Ma.css","./index-CqTuik_C.js","./splash-BCg48Zmb.js","./splash-guff09WA.webp","./apple-touch-icon.png","./art/logo.webp","./art/splash.webp","./cards/atlas.webp","./icon-192.png","./icon-512.png","./manifest.webmanifest","./models/panda-q.glb","./models/rabbit-dealer-q.glb","./models/river-otter-q.glb","./models/snow-leopard-q.glb","./sfx/allin.wav","./sfx/bet.wav","./sfx/bubble.wav","./sfx/call.wav","./sfx/check.wav","./sfx/chips1.wav","./sfx/chips2.wav","./sfx/chips3.wav","./sfx/deal1.wav","./sfx/deal2.wav","./sfx/deal3.wav","./sfx/deal4.wav","./sfx/flip1.wav","./sfx/flip2.wav","./sfx/flip3.wav","./sfx/fold.wav","./sfx/heart.wav","./sfx/turn.wav","./sfx/win.wav"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

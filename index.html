@@ -158,10 +158,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 .mc{display:inline-block;width:26px;height:35px;border-radius:3px;background-image:url(./cards/atlas.webp);background-repeat:no-repeat;box-shadow:0 0 0 1px rgba(26,20,35,.5)}
 .hn{margin-left:3px;padding:0 5px;border-radius:6px;background:#ffe066;font-size:11px;font-weight:900}
 .hn.win{background:#ff5cb8;color:#fff}
-#you .pos{font-size:11px}
+#you .pos{font-size:12px}
 #pot b{font-family:Menlo,monospace}
 /* 你的位置與籌碼:畫面中下方、手牌上面一點;白色半透明 */
-#you{position:absolute;left:50%;bottom:calc(16.5% + var(--sb) * .2);transform:translateX(-50%);transition:opacity .15s;padding:1px 10px;border-radius:9px;background:rgba(255,255,255,.62);border:1.5px solid rgba(26,20,35,.4);font-size:14px;font-weight:900;color:#1a1423;pointer-events:none;white-space:nowrap;font-family:Menlo,'SF Mono',monospace;display:none}
+#you{position:absolute;left:50%;bottom:max(calc(16.5% + var(--sb) * .2),var(--you-clearance,0px));transform:translateX(-50%);transition:opacity .15s;padding:1px 10px;border-radius:9px;background:rgba(255,255,255,.62);border:1.5px solid rgba(26,20,35,.4);font-size:16px;font-weight:900;color:#1a1423;pointer-events:none;white-space:nowrap;font-family:Menlo,'SF Mono',monospace;display:none}
 #you.on{display:block}
 #you.peek{opacity:.15}
 #you.tabled{left:25%;bottom:calc(4% + var(--sb) * .2)}
@@ -262,9 +262,9 @@ button b{font-family:Menlo,monospace}
 #lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-DFHjTWMC.js"></script>
+  <script type="module" crossorigin src="./index-CqTuik_C.js"></script>
   <link rel="modulepreload" crossorigin href="./splash-BCg48Zmb.js">
-  <link rel="stylesheet" crossorigin href="./index-C0pl1Sy3.css">
+  <link rel="stylesheet" crossorigin href="./index-C5z3O9Ma.css">
 </head>
 <body>
 <script>(function(){var d=document.documentElement;function f(){d.style.setProperty("--vw",innerWidth+"px");d.style.setProperty("--vh",innerHeight+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,300)})})();</script>
