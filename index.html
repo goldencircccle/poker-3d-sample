@@ -262,8 +262,9 @@ button b{font-family:Menlo,monospace}
 #lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-BTth6Fd9.js"></script>
-  <link rel="modulepreload" crossorigin href="./splash-WlMj2Kyv.js">
+  <script type="module" crossorigin src="./index-DFHjTWMC.js"></script>
+  <link rel="modulepreload" crossorigin href="./splash-BCg48Zmb.js">
+  <link rel="stylesheet" crossorigin href="./index-C0pl1Sy3.css">
 </head>
 <body>
 <script>(function(){var d=document.documentElement;function f(){d.style.setProperty("--vw",innerWidth+"px");d.style.setProperty("--vh",innerHeight+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,300)})})();</script>
@@ -272,6 +273,14 @@ button b{font-family:Menlo,monospace}
 <div id="stage">
   <canvas id="c"></canvas>
   <div id="labels"></div>
+  <div id="allinHud" hidden>
+    <div class="allin-felt" aria-label="全下金額"></div>
+    <div class="allin-dock">
+      <div class="allin-amounts" aria-label="全下金額"></div>
+      <div class="allin-pots" aria-label="主池及邊池"></div>
+    </div>
+  </div>
+  <div id="feltBlinds" aria-label="目前盲注及前注"></div>
   <div id="pot"></div>
   <div id="board"></div>
   <div id="banner"></div>
