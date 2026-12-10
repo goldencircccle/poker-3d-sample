@@ -88,16 +88,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 .lb-card.qm.ft .qd{color:#e8e2f5}
 .lb-card.qm.ft .qd b{color:#ffe066}
 .lb-card.qm.ft .qs{background:#ffe066;color:#1a1423}
-/* 決賽桌直播:LIVE 標誌、像電視轉播的下方字幕 */
+/* 決賽桌直播標誌 */
 #live{position:absolute;right:calc(52px + var(--sr));top:calc(9px + var(--st));display:none;align-items:center;gap:6px;padding:2px 10px;border-radius:8px;background:rgba(14,10,24,.82);color:#fff5dc;font-size:12px;font-weight:900;letter-spacing:.08em;pointer-events:none;z-index:3}
 #live.on{display:flex}
 #live i{width:9px;height:9px;border-radius:50%;background:#e83b3b;animation:liveDot 1s steps(2) infinite}
 @keyframes liveDot{50%{opacity:.2}}
-#lower{position:absolute;left:calc(10px + var(--sl));bottom:calc(64px + var(--sb));display:none;min-width:220px;border-left:5px solid #ffe066;background:linear-gradient(90deg,rgba(27,35,64,.95),rgba(27,35,64,.75));color:#fff;padding:4px 12px 5px;pointer-events:none;z-index:3;transform:translateX(-12px);opacity:0;transition:opacity .25s,transform .25s}
-#lower.on{display:block;opacity:1;transform:none}
-#lower b{display:block;font-size:15px;letter-spacing:.04em}
-#lower span{font-size:12px;font-weight:700;color:#ffe066;font-family:Menlo,monospace}
-#lower em{font-style:normal;margin-left:8px;padding:0 6px;border-radius:5px;background:#e83b3b;color:#fff;font-size:12px;font-weight:900}
 .lb-start{height:46px;padding:0 22px;font-size:16px;background:#59D47A;border-radius:14px;border:3px solid #1B2340;box-shadow:0 4px 0 #1B2340}
 /* 安全區域(瀏海、動態島、圓角、底部橫條):手機直拿時舞台轉 90 度,main.js 換算成舞台的上下左右存進 --sl/--st/--sr/--sb */
 #safe{position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);visibility:hidden;pointer-events:none}
@@ -142,13 +137,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 #pot.on{display:block}
 #pot small{display:block;text-align:center;font-size:10.5px;font-weight:900;color:#2a5bd7;letter-spacing:.1em;line-height:1.1}
 /* 座位名牌:位置標籤＋籌碼、這一輪的行動、攤牌時的兩張牌與牌型 */
-.plate{display:none;flex-direction:column;align-items:center;gap:2px;padding:2px 6px 3px;border-radius:9px;background:rgba(255,255,255,.82);border:1.5px solid rgba(26,20,35,.5);color:#1a1423;font-size:11.5px;font-weight:800;line-height:1.15;box-shadow:0 2px 0 rgba(26,20,35,.25)}
+.plate{display:none;flex-direction:column;align-items:center;gap:2px;padding:3px 7px 4px;border-radius:9px;background:rgba(255,255,255,.82);border:1.5px solid rgba(26,20,35,.5);color:#1a1423;font-size:11.5px;font-weight:800;line-height:1.15;box-shadow:0 2px 0 rgba(26,20,35,.25)}
 .plate.on{display:flex}
 .plate.folded{opacity:.55}
 .plate.thinking{border-color:#f5c02e;box-shadow:0 0 0 2px #ffe066}
 .plate.winner{border-color:#ff5cb8;box-shadow:0 0 0 2px #ff5cb8}
 .pl-top{display:flex;align-items:center;gap:4px}
-.pl-top b{font-family:Menlo,monospace;font-size:12px}
+.pl-top b{font-family:Menlo,monospace;font-size:14px}
 .pl-top b.ai{color:#d3202f}
 .pos{display:inline-block;min-width:22px;padding:0 4px;border-radius:5px;background:#e8e2f5;color:#1a1423;font-size:10px;font-weight:900;text-align:center;font-family:Menlo,monospace}
 .pos.btn{background:#ffe066;border:1.5px solid #1a1423}
@@ -161,10 +156,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 #you .pos{font-size:12px}
 #pot b{font-family:Menlo,monospace}
 /* 你的位置與籌碼:畫面中下方、手牌上面一點;白色半透明 */
-#you{position:absolute;left:50%;bottom:max(calc(16.5% + var(--sb) * .2),var(--you-clearance,0px));transform:translateX(-50%);transition:opacity .15s;padding:1px 10px;border-radius:9px;background:rgba(255,255,255,.62);border:1.5px solid rgba(26,20,35,.4);font-size:16px;font-weight:900;color:#1a1423;pointer-events:none;white-space:nowrap;font-family:Menlo,'SF Mono',monospace;display:none}
+#you{position:absolute;left:50%;bottom:max(calc(16.5% + var(--sb) * .2),var(--you-clearance,0px));transform:translate(-50%,var(--hero-shift,0px));transition:opacity .15s;padding:2px 11px;border-radius:9px;background:rgba(255,255,255,.74);border:1.5px solid rgba(26,20,35,.4);font-size:19px;font-weight:900;color:#1a1423;pointer-events:none;white-space:nowrap;font-family:Menlo,'SF Mono',monospace;display:none}
 #you.on{display:block}
 #you.peek{opacity:.15}
 #you.tabled{left:25%;bottom:calc(4% + var(--sb) * .2)}
+#stage.table-compact .plate{padding:2px 5px 3px}
+#stage.table-compact .pl-top b{font-size:13px}
+#stage.table-compact #you{padding:1px 9px;font-size:17px}
+#stage.table-compact.allin-docked .plate:has(.pl-cards){flex-direction:row}
+#stage.table-compact.allin-docked .pl-cards{gap:1px}
+#stage.table-compact.allin-docked .hn{margin-left:1px;padding-inline:3px}
 #toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);padding:5px 12px;border-radius:10px;border:2px solid #1a1423;background:#ffe066;color:#1a1423;font-size:15px;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;z-index:5}
 #toast.on{opacity:1}
 #banner{position:absolute;left:50%;top:calc(6px + var(--st));transform:translateX(-50%);max-width:52%;padding:3px 10px;border-radius:9px;background:rgba(26,20,35,.82);color:#fff5dc;font-size:12px;font-weight:700;text-align:center;pointer-events:none;display:none;line-height:1.35}
@@ -262,9 +263,9 @@ button b{font-family:Menlo,monospace}
 #lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-CvDE2Dp9.js"></script>
+  <script type="module" crossorigin src="./index-CJoIvD4L.js"></script>
   <link rel="modulepreload" crossorigin href="./splash-BdmdQiAa.js">
-  <link rel="stylesheet" crossorigin href="./index-C0Avg9DL.css">
+  <link rel="stylesheet" crossorigin href="./index-C7tPv65J.css">
 </head>
 <body>
 <script>(function(){var d=document.documentElement;function f(){d.style.setProperty("--vw",innerWidth+"px");d.style.setProperty("--vh",innerHeight+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,300)})})();</script>
@@ -284,11 +285,10 @@ button b{font-family:Menlo,monospace}
   <div id="pot"></div>
   <div id="board"></div>
   <div id="banner"></div>
-  <div id="you"></div>
+  <div id="you"><span id="youStack"></span></div>
   <div id="toast"></div>
   <div id="pinfo"></div>
   <div id="live"><i></i>LIVE · 決賽桌直播</div>
-  <div id="lower"></div>
   <div id="confetti"></div>
   <div id="announce"></div>
   <div id="histOv"></div>
