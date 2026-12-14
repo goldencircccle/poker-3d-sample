@@ -1,10 +1,11 @@
 /* 自動產生(vite.sample3d.config.ts 的 offlineCache);不要手改 */
-const CACHE = 'poker3d-ff0475076db6';
-const ASSETS = ["./","./flat.html","./flat-DeP-vsx-.js","./index-C7tPv65J.css","./index-Dx4RIuAj.js","./splash-DTaQV0Rt.js","./splash-guff09WA.webp","./apple-touch-icon.png","./art/logo.webp","./art/splash.webp","./cards/atlas.webp","./icon-192.png","./icon-512.png","./manifest.webmanifest","./models/panda-q.glb","./models/polar-bear-q.glb","./models/rabbit-dealer-q.glb","./models/river-otter-q.glb","./models/snow-leopard-q.glb","./sfx/allin.wav","./sfx/bet.wav","./sfx/bubble.wav","./sfx/call.wav","./sfx/check.wav","./sfx/chips1.wav","./sfx/chips2.wav","./sfx/chips3.wav","./sfx/deal1.wav","./sfx/deal2.wav","./sfx/deal3.wav","./sfx/deal4.wav","./sfx/flip1.wav","./sfx/flip2.wav","./sfx/flip3.wav","./sfx/fold.wav","./sfx/heart.wav","./sfx/turn.wav","./sfx/win.wav"];
+const CACHE = 'poker3d-33b77525058a';
+const ASSETS = ["./","./flat.html","./flat-DeP-vsx-.js","./index--c_OucVU.js","./index-C7tPv65J.css","./splash-DTaQV0Rt.js","./splash-guff09WA.webp","./apple-touch-icon.png","./art/logo.webp","./art/splash.webp","./cards/atlas.webp","./icon-192.png","./icon-512.png","./manifest.webmanifest","./models/panda-q.glb","./models/polar-bear-q.glb","./models/rabbit-dealer-q.glb","./models/river-otter-q.glb","./models/snow-leopard-q.glb","./sfx/allin.wav","./sfx/bet.wav","./sfx/bubble.wav","./sfx/call.wav","./sfx/check.wav","./sfx/chips1.wav","./sfx/chips2.wav","./sfx/chips3.wav","./sfx/deal1.wav","./sfx/deal2.wav","./sfx/deal3.wav","./sfx/deal4.wav","./sfx/flip1.wav","./sfx/flip2.wav","./sfx/flip3.wav","./sfx/fold.wav","./sfx/heart.wav","./sfx/turn.wav","./sfx/win.wav"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))));
+  // PF-46:'no-cache' = 先問網站「有沒有變」(沒變回 304,不重傳),用瀏覽器剛抓過的那份;以前用 reload 模式,會把網頁剛下載的程式、模型整包再抓一遍
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'no-cache' })))));
 });
 
 self.addEventListener('activate', (event) => {

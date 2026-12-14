@@ -304,7 +304,7 @@ button b{font-family:Menlo,monospace}
 #lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-Dx4RIuAj.js"></script>
+  <script type="module" crossorigin src="./index--c_OucVU.js"></script>
   <link rel="modulepreload" crossorigin href="./splash-DTaQV0Rt.js">
   <link rel="stylesheet" crossorigin href="./index-C7tPv65J.css">
 </head>
@@ -361,5 +361,32 @@ button b{font-family:Menlo,monospace}
   <div id="pauseOv" class="ov"><div class="card" id="pauseCard"></div><button id="reviewBtn" data-i18n="html.reviewBtn">賽後回顧:看關鍵手</button></div>
   <div id="lost" data-i18n-html="html.lost">畫面被手機系統暫時收回了<br>(操作已鎖住,等它恢復)</div>
 </div>
+  <script>(function () {
+  var M = ["./models/snow-leopard-q.glb","./models/river-otter-q.glb","./models/panda-q.glb","./models/polar-bear-q.glb","./models/rabbit-dealer-q.glb"], A = "./cards/atlas.webp";
+  if (/[?&]flat/.test(location.search) || !window.WebGLRenderingContext) return;
+  var done = false;
+  function link(href, as, cors) {
+    var l = document.createElement('link');
+    l.setAttribute('rel', 'preload');
+    l.setAttribute('as', as);
+    if (cors) l.setAttribute('crossorigin', 'anonymous');
+    l.setAttribute('href', href);
+    document.head.appendChild(l);
+  }
+  function go() {
+    if (done) return;
+    done = true;
+    for (var i = 0; i < M.length; i++) link(M[i], 'fetch', true);
+    if (A) link(A, 'image', false);
+  }
+  window.__pf46Preload = { go: go };
+  var imgs = document.querySelectorAll('#splash img'), left = imgs.length;
+  function one() { left--; if (left <= 0) go(); }
+  if (!left) go();
+  for (var i = 0; i < imgs.length; i++) {
+    if (imgs[i].complete) one();
+    else { imgs[i].addEventListener('load', one); imgs[i].addEventListener('error', one); }
+  }
+})();</script>
 </body>
 </html>
