@@ -287,41 +287,41 @@ button b{font-family:Menlo,monospace}
 #lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-Ba4o6jb-.js"></script>
-  <link rel="modulepreload" crossorigin href="./splash-DqtpqMn_.js">
+  <script type="module" crossorigin src="./index-CAlcepDU.js"></script>
+  <link rel="modulepreload" crossorigin href="./splash-Zzd4862O.js">
   <link rel="stylesheet" crossorigin href="./index-C7tPv65J.css">
 </head>
 <body>
 <script>(function(){var d=document.documentElement;function f(){d.style.setProperty("--vw",innerWidth+"px");d.style.setProperty("--vh",innerHeight+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,300)})})();</script>
-<div id="splash"><img class="bg" src="./art/splash.webp" alt=""><img class="title" src="./art/logo.webp" alt="POKER FACE"><div class="chips"><i></i><i></i><i></i></div><div class="load">載入中…</div></div>
+<div id="splash"><img class="bg" src="./art/splash.webp" alt=""><img class="title" src="./art/logo.webp" alt="POKER FACE"><div class="chips"><i></i><i></i><i></i></div><div class="load" data-i18n="html.loading">載入中…</div></div>
 <div id="safe"></div>
 <div id="stage">
   <canvas id="c"></canvas>
   <div id="labels"></div>
   <div id="allinHud" hidden>
-    <div class="allin-felt" aria-label="全下金額"></div>
+    <div class="allin-felt" aria-label="全下金額" data-i18n-aria="aria.allInAmounts"></div>
     <div class="allin-dock">
-      <div class="allin-amounts" aria-label="全下金額"></div>
-      <div class="allin-pots" aria-label="主池及邊池"></div>
+      <div class="allin-amounts" aria-label="全下金額" data-i18n-aria="aria.allInAmounts"></div>
+      <div class="allin-pots" aria-label="主池及邊池" data-i18n-aria="aria.pots"></div>
     </div>
   </div>
-  <div id="feltBlinds" aria-label="目前盲注及前注"></div>
+  <div id="feltBlinds" aria-label="目前盲注及前注" data-i18n-aria="aria.blinds"></div>
   <div id="pot"></div>
   <div id="board"></div>
   <div id="banner"></div>
   <div id="you"><span id="youStack"></span></div>
   <div id="toast"></div>
   <div id="pinfo"></div>
-  <div id="live"><i></i>LIVE · 決賽桌直播</div>
+  <div id="live" data-i18n="html.live"><i></i>LIVE · 決賽桌直播</div>
   <div id="confetti"></div>
   <div id="announce"></div>
   <div id="histOv"></div>
-  <button id="menuBtn" aria-label="選單">≡</button>
+  <button id="menuBtn" aria-label="選單" data-i18n-aria="aria.menu">≡</button>
   <div id="menu">
-    <button id="histBtn">手牌紀錄</button>
-    <button id="speedBtn">速度:快</button>
-    <button id="sfxBtn">音效:開</button>
-    <button id="quitBtn">放棄這一場</button>
+    <button id="histBtn" data-i18n="hist.title">手牌紀錄</button>
+    <button id="speedBtn" data-i18n="html.speed">速度:快</button>
+    <button id="sfxBtn" data-i18n="html.sfx">音效:開</button>
+    <button id="quitBtn" data-i18n="html.quit">放棄這一場</button>
   </div>
   <div id="decide">
     <div id="think"><i id="thinkFill"></i><span id="thinkText"></span></div>
@@ -330,19 +330,19 @@ button b{font-family:Menlo,monospace}
         <div id="presets" class="row"></div>
         <div id="adj"><button class="step" id="minusBtn">−</button><button id="goBtn"></button><button class="step" id="plusBtn">＋</button></div>
       </div>
-      <div id="slider"><i class="cap">全下</i><div class="fill"></div><div class="thumb"></div></div>
+      <div id="slider"><i class="cap" data-i18n="word.allIn">全下</i><div class="fill"></div><div class="thumb"></div></div>
     </div>
     <div class="row">
-      <button class="big" id="foldBtn">棄牌</button>
-      <button class="big" id="callBtn">跟注</button>
-      <button class="big" id="raiseBtn">加注…</button>
+      <button class="big" id="foldBtn" data-i18n="act.fold">棄牌</button>
+      <button class="big" id="callBtn" data-i18n="word.call">跟注</button>
+      <button class="big" id="raiseBtn" data-i18n="html.raise">加注…</button>
     </div>
   </div>
   <div id="stats"></div>
   <div id="boardFull"></div>
   <div id="lobby" class="lobby"></div>
-  <div id="pauseOv" class="ov"><div class="card" id="pauseCard"></div><button id="reviewBtn">賽後回顧:看關鍵手</button></div>
-  <div id="lost">畫面被手機系統暫時收回了<br>(操作已鎖住,等它恢復)</div>
+  <div id="pauseOv" class="ov"><div class="card" id="pauseCard"></div><button id="reviewBtn" data-i18n="html.reviewBtn">賽後回顧:看關鍵手</button></div>
+  <div id="lost" data-i18n-html="html.lost">畫面被手機系統暫時收回了<br>(操作已鎖住,等它恢復)</div>
 </div>
 </body>
 </html>
