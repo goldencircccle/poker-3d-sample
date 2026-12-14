@@ -260,11 +260,35 @@ button b{font-family:Menlo,monospace}
 .hd-steps .st.result{font-weight:800;color:#a3172f}
 .hd-steps .st.info{color:#6b5a45}
 .hd-sum{margin-top:6px;font-weight:900}
+/* 賽後回顧(PF-11):手牌紀錄的「關鍵手回顧」分頁、比賽結束/出局畫面的入口 */
+.rv-tabs{display:flex;gap:4px}
+.hist-head .rv-tabs button{margin-left:0;height:30px;padding:0 10px;font-size:12px;background:#fff}
+.hist-head .rv-tabs button.sel{background:#ffe066}
+.rv-chips{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:4px;border-bottom:1.5px dashed #d8ccb0}
+.rv-chip{height:26px;padding:0 7px;font-size:11px;border-radius:8px;border-width:2px;box-shadow:none;background:#fff}
+.rv-chip.sel{background:#ffe066}
+.rv-chip:disabled{opacity:.4}
+.hl-item.rv-item{flex-wrap:wrap}
+.rv-tags{display:flex;flex-wrap:wrap;gap:3px;width:100%}
+.rv-tags.big{width:auto;align-items:center;margin:4px 0}
+.rv-tags .muted{margin-left:4px}
+.tg{font-style:normal;font-size:10px;font-weight:900;padding:0 5px;border-radius:6px;border:1.5px solid #1a1423;background:#fff}
+.tg.showdown{background:#cfe3ff}.tg.allIn{background:#ffb3a8}.tg.bigPot{background:#ffe066}.tg.bust,.tg.heroBust{background:#e0d4ff}.tg.bubble{background:#ffd6f0}.tg.finalTable{background:#b9f0c4}
+.rv-box{margin:4px 0;padding:4px 8px;border:2px solid #1a1423;border-radius:9px;background:#fff;font-size:12px}
+.rv-note{margin-top:2px;font-size:10.5px;color:#6b5a45}
+.rv-sec{margin-top:8px;font-weight:900;border-bottom:2px solid #1a1423}
+.rv-dec{padding:3px 0;border-bottom:1px dashed #d8ccb0}
+.rv-street{display:inline-block;min-width:34px;margin-right:4px;font-weight:900;color:#2a5bd7}
+.rv-icm{margin-left:38px;color:#a3172f;font-size:11.5px}
+#pauseOv{flex-direction:column;gap:10px}
+#reviewBtn{display:none;height:42px;padding:0 18px;font-size:14px;background:#ffe066}
+#reviewBtn.on{display:block}
+#pauseOv.rv .card{max-height:calc(86% - 52px)}
 #lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-DIk6KXkU.js"></script>
-  <link rel="modulepreload" crossorigin href="./splash-B-OR8YnE.js">
+  <script type="module" crossorigin src="./index-Ba4o6jb-.js"></script>
+  <link rel="modulepreload" crossorigin href="./splash-DqtpqMn_.js">
   <link rel="stylesheet" crossorigin href="./index-C7tPv65J.css">
 </head>
 <body>
@@ -317,7 +341,7 @@ button b{font-family:Menlo,monospace}
   <div id="stats"></div>
   <div id="boardFull"></div>
   <div id="lobby" class="lobby"></div>
-  <div id="pauseOv" class="ov"><div class="card" id="pauseCard"></div></div>
+  <div id="pauseOv" class="ov"><div class="card" id="pauseCard"></div><button id="reviewBtn">賽後回顧:看關鍵手</button></div>
   <div id="lost">畫面被手機系統暫時收回了<br>(操作已鎖住,等它恢復)</div>
 </div>
 </body>
