@@ -172,11 +172,10 @@ img.px{display:block;image-rendering:pixelated}
 .hn.win{background:#ff5cb8;color:#fff}
 #you .pos{font-size:12px}
 #pot b{font-family:Menlo,monospace}
-/* 你的位置與籌碼:畫面中下方、手牌上面一點;白色半透明 */
-#you{position:absolute;left:50%;bottom:max(calc(16.5% + var(--sb) * .2),var(--you-clearance,0px));transform:translate(-50%,var(--hero-shift,0px));transition:opacity .15s;padding:2px 11px;border-radius:9px;background:rgba(255,255,255,.74);border:1.5px solid rgba(26,20,35,.4);font-size:19px;font-weight:900;color:#1a1423;pointer-events:none;white-space:nowrap;font-family:Menlo,'SF Mono',monospace;display:none}
+/* 你的位置與籌碼:手牌左邊(正前方留給莊家鈕和下注,2026-12-15 使用者);白色半透明 */
+#you{position:absolute;left:25%;bottom:calc(4% + var(--sb) * .2);transform:translateX(-50%);transition:opacity .15s;padding:2px 11px;border-radius:9px;background:rgba(255,255,255,.74);border:1.5px solid rgba(26,20,35,.4);font-size:19px;font-weight:900;color:#1a1423;pointer-events:none;white-space:nowrap;font-family:Menlo,'SF Mono',monospace;display:none}
 #you.on{display:block}
 #you.peek{opacity:.15}
-#you.tabled{left:25%;bottom:calc(4% + var(--sb) * .2)}
 #stage.table-compact .plate{padding:2px 5px 3px}
 #stage.table-compact .pl-top b{font-size:13px}
 #stage.table-compact #you{padding:1px 9px;font-size:17px}
@@ -304,9 +303,9 @@ button b{font-family:Menlo,monospace}
 #lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-9PSTaR0Q.js"></script>
+  <script type="module" crossorigin src="./index-CVZN2gcH.js"></script>
   <link rel="modulepreload" crossorigin href="./splash-0hIt8GMh.js">
-  <link rel="stylesheet" crossorigin href="./index-D4HJ3Wuv.css">
+  <link rel="stylesheet" crossorigin href="./index-i5ZFZw8v.css">
 </head>
 <body>
 <script>(function(){var d=document.documentElement;function f(){d.style.setProperty("--vw",innerWidth+"px");d.style.setProperty("--vh",innerHeight+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,300)})})();</script>
