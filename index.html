@@ -11,21 +11,21 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
-<title>POKER FACE 3D</title>
+<title>POKER FACE</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'PingFang TC','Noto Sans TC',system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 /* 載入畫面(和 2D 版同一套:海灘籌碼圖＋POKER FACE 標誌＋跳動籌碼;程式還沒下載完就看得到,main.js 準備好後淡出) */
 #splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;overflow:hidden;background:#7BE6D6;transition:opacity .45s ease}
 #splash.out{opacity:0;pointer-events:none}
 #splash .bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;transform-origin:78% 62%;animation:spBg 6s ease-in-out infinite alternate}
-/* 2026-12-08:標誌改用預先畫好的字樣圖(art/logo.webp,描邊均勻、任何手機都一樣;以前文字＋陰影拼描邊會鋸齒、看起來歪) */
-#splash .title{position:absolute;left:5%;top:9%;height:40%;max-width:46%;object-fit:contain;object-position:left top;opacity:0;animation:spPop .7s cubic-bezier(.2,1.6,.4,1) .15s forwards,spFloat 2.4s ease-in-out 1s infinite alternate}
-#splash .chips{position:absolute;left:6.5%;top:57%;display:flex}
+/* 主標誌 = art/logo.webp(2026-12-16 使用者選「牌桌街機」:一行的像素字,O 是籌碼;原圖在 美術/POKER FACE 主標誌_v1/,用 tools/art/main-logo.py 轉) */
+#splash .title{position:absolute;left:5%;top:15%;width:54%;height:auto;opacity:0;animation:spPop .7s cubic-bezier(.2,1.6,.4,1) .15s forwards,spFloat 2.4s ease-in-out 1s infinite alternate}
+#splash .chips{position:absolute;left:6.5%;top:44%;display:flex}
 #splash .chips i{width:26px;height:26px;margin-right:12px;border-radius:50%;box-sizing:border-box;border:5px dashed #FFF4D6;box-shadow:0 0 0 2px #1B2340,0 4px 0 2px rgba(27,35,64,.3);animation:spHop .9s ease-in-out infinite}
 #splash .chips i:nth-child(1){background:#D7263D}
 #splash .chips i:nth-child(2){background:#2E6FD8;animation-delay:.15s}
 #splash .chips i:nth-child(3){background:#FF7A1A;animation-delay:.3s}
-#splash .load{position:absolute;left:6.5%;top:calc(57% + 40px);font-size:15px;font-weight:900;letter-spacing:.12em;color:#FFF4D6;text-shadow:2px 0 0 #1B2340,-2px 0 0 #1B2340,0 2px 0 #1B2340,0 -2px 0 #1B2340;max-width:80%}
+#splash .load{position:absolute;left:6.5%;top:calc(44% + 40px);font-size:15px;font-weight:900;letter-spacing:.12em;color:#FFF4D6;text-shadow:2px 0 0 #1B2340,-2px 0 0 #1B2340,0 2px 0 #1B2340,0 -2px 0 #1B2340;max-width:80%}
 @keyframes spBg{from{transform:scale(1)}to{transform:scale(1.08)}}
 @keyframes spPop{0%{opacity:0;transform:translateY(-.5em) scale(.6)}60%{opacity:1;transform:translateY(.06em) scale(1.06)}100%{opacity:1;transform:none}}
 @keyframes spFloat{from{transform:translateY(0)}to{transform:translateY(-.08em)}}
@@ -39,9 +39,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 .lb-shade{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(27,35,64,.0) 0%,rgba(27,35,64,.0) 38%,rgba(27,35,64,.55) 100%)}
 .lb-home{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:space-between;padding:0 calc(28px + var(--sr)) 0 calc(28px + var(--sl));gap:20px}
 /* 封面:標誌、按鈕都照舞台實際高度(--sh)縮放,小手機也不會互相重疊 */
-.lb-logo{display:flex;flex-direction:column;align-items:center;width:min(44%,440px);align-self:center}
+.lb-logo{display:flex;flex-direction:column;align-items:center;width:min(50%,620px);align-self:center}
 .lb-logo .wm{display:block;width:100%;max-height:calc(var(--sh,375px) * .44);object-fit:contain}
-.lb-logo .sub{font-size:clamp(12px,calc(var(--sh,375px) * .045),19px);font-weight:900;letter-spacing:.3em;color:#FFF4D6;margin-top:.5em;text-shadow:2px 0 0 #1B2340,-2px 0 0 #1B2340,0 2px 0 #1B2340,0 -2px 0 #1B2340}
 .lb-modes{display:flex;flex-direction:column;gap:12px;width:min(360px,46%)}
 .lb-mode{display:flex;align-items:center;gap:12px;height:clamp(50px,calc(var(--sh,375px) * .19),70px);padding:0 16px;text-align:left;border-radius:18px;border:3px solid #1B2340;box-shadow:0 5px 0 #1B2340;background:#FFF6E0}
 .lb-mode i{width:40px;height:40px;flex:none;display:block}
@@ -275,8 +274,8 @@ button b{font-family:Menlo,monospace}
 #lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-HcGJCNcL.js"></script>
-  <link rel="modulepreload" crossorigin href="./splash-B795l48d.js">
+  <script type="module" crossorigin src="./index-Dn43HRX3.js"></script>
+  <link rel="modulepreload" crossorigin href="./splash-Bmpkr1Lw.js">
   <link rel="stylesheet" crossorigin href="./index-D_rRFj_M.css">
 </head>
 <body>
