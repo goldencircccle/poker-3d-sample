@@ -157,6 +157,8 @@ img.px{display:block;image-rendering:pixelated}
 #stage.peeking #labels{opacity:.12}
 #decide{position:absolute;right:calc(6px + var(--sr));bottom:calc(6px + var(--sb));display:none;flex-direction:column;align-items:flex-end;gap:6px}
 #decide.on{display:flex}
+#skipHand{position:absolute;right:calc(6px + var(--sr));bottom:calc(6px + var(--sb));display:none;height:44px;padding:0 16px;font-size:14px;background:#fff5dc}
+#skipHand.on{display:block}
 /* 三格寬度固定:數字再長、不能加注,棄牌和跟注都不會移位(2026-12-16 試玩員:開面板後「棄牌」的位置變成「跟注」) */
 #decide .row{display:grid;grid-template-columns:repeat(3,84px);gap:6px}
 #stage.table-compact #decide .row{grid-template-columns:repeat(3,76px)}
@@ -274,9 +276,9 @@ button b{font-family:Menlo,monospace}
 #lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-WuVaGlVG.js"></script>
-  <link rel="modulepreload" crossorigin href="./splash-CawSe3Zi.js">
-  <link rel="stylesheet" crossorigin href="./index-CylfZHo5.css">
+  <script type="module" crossorigin src="./index-6bWNlHJl.js"></script>
+  <link rel="modulepreload" crossorigin href="./splash-4D8t8nQ4.js">
+  <link rel="stylesheet" crossorigin href="./index-BfBpA5jF.css">
 </head>
 <body>
 <script>(function(){var d=document.documentElement;function f(){d.style.setProperty("--vw",innerWidth+"px");d.style.setProperty("--vh",innerHeight+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,300)})})();</script>
@@ -297,9 +299,11 @@ button b{font-family:Menlo,monospace}
   <div id="menu">
     <button id="histBtn" data-i18n="hist.title">手牌紀錄</button>
     <button id="speedBtn" data-i18n="html.speed">速度:正常</button>
+    <button id="foldSkipBtn"></button>
     <button id="sfxBtn" data-i18n="html.sfx">音效:開</button>
     <button id="quitBtn" data-i18n="html.quit">放棄這一場</button>
   </div>
+  <button id="skipHand" data-i18n="btn.skipHand">快轉到下一手</button>
   <div id="decide">
     <div id="raise">
       <div id="presets"></div>
