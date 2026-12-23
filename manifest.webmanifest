@@ -1,7 +1,7 @@
 {
   "name": "POKER FACE",
   "short_name": "POKER FACE",
-  "description": "POKER FACE:第一人稱撲克遊戲(WCOP 結構、10 種原創電腦玩家)",
+  "description": "POKER FACE:第一人稱撲克遊戲(WCOP 結構、10 種原創電腦玩家)/ First-person poker tournaments",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

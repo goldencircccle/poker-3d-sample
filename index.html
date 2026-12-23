@@ -51,6 +51,23 @@ html,body{margin:0;height:100%;overflow:hidden;background:#09060b;font-family:'P
 .lb-mode.quick{background:#FFE14D}.lb-mode.mtt{background:#9BE3A8}.lb-mode.resume{background:#FFF6E0}
 .lb-mode:disabled{background:#E9E1CF;color:#8a7d68;box-shadow:0 2px 0 #1B2340;transform:translateY(3px)}
 .lb-notice{position:absolute;left:calc(14px + var(--sl));bottom:calc(30px + var(--sb));max-width:44%;padding:4px 12px;border-radius:10px;background:#fff;border:2px solid #b3263a;color:#b3263a;font-size:12px;font-weight:800}
+/* 語言切換(PF-43):首頁右上角「中 / EN」,目前的語言反白 */
+.lb-lang{position:absolute;right:calc(14px + var(--sr));top:calc(8px + var(--st));display:flex;border:2.5px solid #1B2340;border-radius:10px;overflow:hidden;background:#FFF6E0}
+.lb-lang button{height:26px;min-width:38px;padding:0 8px;border:0;border-radius:0;box-shadow:none;background:none;font-size:13px;font-weight:900;color:#1B2340}
+.lb-lang button.on{background:#1B2340;color:#FFE14D}
+.lb-back,.lb-head b{white-space:nowrap}
+/* 英文版:標題用一般字體(等寬數字字體的英文太寬),積分榜的名字小一點 */
+html[lang=en] :is(.lb-mode,.lb-hero,.lb-card.ev,.lb-card.hero,.lb-card.qm) b{font-family:inherit;letter-spacing:0}
+html[lang=en] .cr-line b{font-size:12px;letter-spacing:-.01em}
+/* 最小的手機(短邊 320):錦標賽頁縮一點,報名按鈕才不會被擠出畫面(中英文都要);英文比中文長,其他頁也縮一點 */
+@media (max-height:345px),(max-width:345px){
+html[lang=en] .lb-mode{gap:9px;padding:0 12px}html[lang=en] .lb-mode i{width:34px;height:34px}html[lang=en] .lb-mode small{letter-spacing:-.01em}
+html[lang=en] .lb-card.qm .qd{font-size:10.5px;line-height:1.35}
+html[lang=en] .cr-stop b{font-size:10.5px;letter-spacing:-.02em}html[lang=en] .cr-stop small{font-size:10px;letter-spacing:-.02em}html[lang=en] .cr-stop i{width:14px;height:14px;line-height:14px;font-size:9px;right:2px;top:2px}
+.lb-start,.lb-level{white-space:nowrap}.lb-lang{top:calc(5px + var(--st))}
+html .lb-card.tier{padding:4px 8px}html .lb-card.tier :is(.crowd,.pool){font-size:9.5px;line-height:1.25;letter-spacing:-.02em}html .lb-start{height:38px}html .lb-sec{margin:4px 0 3px}
+html[lang=en] .cr-line{gap:5px;padding:0 6px}html[lang=en] .cr-line i{width:19px}html[lang=en] .cr-line b{font-size:11.5px;letter-spacing:-.03em}html[lang=en] .cr-line em{font-size:10px}html[lang=en] .cr-line strong{min-width:30px}
+}
 .lb-foot{position:absolute;left:calc(14px + var(--sl));bottom:calc(8px + var(--sb));font-size:10.5px;font-weight:700;color:#FFF4D6;text-shadow:0 1px 2px #1B2340}
 .lb-mttp{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;padding:calc(8px + var(--st)) calc(16px + var(--sr)) calc(8px + var(--sb)) calc(16px + var(--sl));background:rgba(255,246,224,.93)}
 .lb-head{display:flex;align-items:center;gap:12px;height:36px}
@@ -228,7 +245,7 @@ button b{font-family:Menlo,monospace}
 #histOv.on{display:block}
 .hist{height:100%;display:flex;flex-direction:column;background:#fff5dc;border:3px solid #1a1423;border-radius:14px;overflow:hidden;color:#1a1423}
 .hist-head{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:2px solid #1a1423}
-.hist-head b{font-size:16px}
+.hist-head b{font-size:16px}.hist-head b,.hist-head button{white-space:nowrap}
 .hist-head button{margin-left:auto;height:32px;padding:0 14px;background:#fff;font-size:13px}
 .hist .muted{color:#7d7396;font-size:11px;font-weight:700}
 .hist-body{flex:1;display:flex;min-height:0}
@@ -276,13 +293,18 @@ button b{font-family:Menlo,monospace}
 #lost{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff5dc;font-size:15px;background:#1a1423;top:0;left:0;right:0;bottom:0;z-index:9;text-align:center;padding:20px;box-sizing:border-box}
 #lost{display:none;background:rgba(22,17,24,.92)}
 </style>
-  <script type="module" crossorigin src="./index-6bWNlHJl.js"></script>
-  <link rel="modulepreload" crossorigin href="./splash-4D8t8nQ4.js">
-  <link rel="stylesheet" crossorigin href="./index-BfBpA5jF.css">
+  <script type="module" crossorigin src="./index-CnewrDnT.js"></script>
+  <link rel="modulepreload" crossorigin href="./splash-CBJ1wrCZ.js">
+  <link rel="stylesheet" crossorigin href="./index-CdRIa7V2.css">
 </head>
 <body>
 <script>(function(){var d=document.documentElement;function f(){d.style.setProperty("--vw",innerWidth+"px");d.style.setProperty("--vh",innerHeight+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,300)})})();</script>
 <div id="splash"><img class="bg" src="./art/splash.webp" alt=""><img class="title" src="./art/logo.webp" alt="POKER FACE"><div class="chips"><i></i><i></i><i></i></div><div class="load" data-i18n="html.loading">載入中…</div></div>
+<script>/* 用哪種語言(PF-43):網址 ?lang= > 上次在大廳選的 > 第一次來的人看裝置語言(有中文 = 中文,完全沒有 = 英文);玩過的人沒選過 = 照舊中文。決定了就記住(不然新玩家玩過一次,下次會被當成老玩家變回中文)。結果寫在 <html lang>,main.js 照著用 */
+(function(){var q=/[?&]lang=(en|zh-TW)(?![\w-])/.exec(location.search),l=q&&q[1],old=false,s=null,i,k;try{s=localStorage.getItem("poker-mtt/lang");l=l||s;for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k.indexOf("poker-mtt/")===0)old=true}}catch(e){}
+if(l!=="en"&&l!=="zh-TW")l=old||/(^|,)zh/i.test(String(navigator.languages||navigator.language))?"zh-TW":"en";
+try{if(s!=="en"&&s!=="zh-TW")localStorage.setItem("poker-mtt/lang",l)}catch(e){}
+if(l==="en"){document.documentElement.lang="en";document.querySelector("#splash .load").textContent="Loading…"}})();</script>
 <div id="safe"></div>
 <div id="stage">
   <canvas id="c"></canvas>
